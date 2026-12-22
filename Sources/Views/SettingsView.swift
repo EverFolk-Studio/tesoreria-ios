@@ -365,11 +365,16 @@ struct SettingsView: View {
             Toggle(isOn: aiCategorizationBinding) {
                 Label("Categorización con IA local (Apple Intelligence)", systemImage: "sparkles")
             }
-            LabeledContent("Apple Intelligence") {
-                Label(viewModel.aiAvailabilityLabel, systemImage: viewModel.aiAvailabilitySystemImage)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(viewModel.isAppleIntelligenceAvailable ? Color.huchaIncome : Color.secondary)
-                    .multilineTextAlignment(.trailing)
+            HStack(spacing: 8) {
+                Text("Apple Intelligence")
+                Spacer(minLength: 8)
+                HStack(spacing: 4) {
+                    Image(systemName: viewModel.aiAvailabilitySystemImage)
+                    Text(viewModel.aiAvailabilityLabel)
+                }
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(viewModel.isAppleIntelligenceAvailable ? Color.huchaIncome : Color.secondary)
+                .multilineTextAlignment(.trailing)
             }
             Button {
                 Task {
