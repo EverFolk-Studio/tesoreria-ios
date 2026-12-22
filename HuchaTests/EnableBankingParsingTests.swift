@@ -372,7 +372,7 @@ struct EnableBankingParsingTests {
         #expect(parsedMinimal == AuthCallback(code: "only-code", state: nil))
 
         // Esquema y host en mayúsculas siguen siendo válidos.
-        let uppercase = try #require(URL(string: "HUCHA://CALLBACK?code=ABC"))
+        let uppercase = try #require(URL(string: "TESORERIA://CALLBACK?code=ABC"))
         #expect(BankAuthSessionManager.isValidCallbackURL(uppercase))
         let parsedUppercase = try BankAuthSessionManager.parseCallback(from: uppercase)
         #expect(parsedUppercase == AuthCallback(code: "ABC", state: nil))
