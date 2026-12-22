@@ -30,7 +30,7 @@ enum EnableBankingError: LocalizedError, Equatable {
 /// Cada petición se autentica con un JWT RS256 firmado localmente.
 struct EnableBankingClient: Sendable {
     static let defaultBaseURL = URL(string: "https://api.enablebanking.com")!
-    static let defaultRedirectURL = URL(string: "tesoreria://callback")!
+    static let defaultRedirectURL = URL(string: "https://everfolkstudio.es/tesoreria/callback/")!
 
     let baseURL: URL
     let applicationId: String
