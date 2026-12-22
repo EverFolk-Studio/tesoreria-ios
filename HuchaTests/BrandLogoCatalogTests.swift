@@ -108,6 +108,55 @@ struct BrandLogoCatalogTests {
         #expect(BrandLogoCatalog.normalizedMerchant("") == "")
     }
 
+    @Test("brands(for: .dining) solo contiene restaurantes")
+    func brandsForDining() {
+        let diningBrands = BrandLogoCatalog.brands(for: .dining)
+        for brand in diningBrands {
+            #expect(brand.categoryGroup == .dining, "\(brand) should have category .dining")
+        }
+        // Debería contener las marcas de restaurantes
+        #expect(diningBrands.contains(.mcdonalds))
+        #expect(diningBrands.contains(.starbucks))
+    }
+
+    @Test("brands(for: .groceries) solo contiene supermercados")
+    func brandsForGroceries() {
+        let groceryBrands = BrandLogoCatalog.brands(for: .groceries)
+        for brand in groceryBrands {
+            #expect(brand.categoryGroup == .groceries, "\(brand) should have category .groceries")
+        }
+        // Debería contener las marcas de supermercados
+        #expect(groceryBrands.contains(.mercadona))
+        #expect(groceryBrands.contains(.carrefour))
+    }
+
+    @Test("brands(for: .subscriptions) solo contiene streaming/cloud/IA/fitness")
+    func brandsForSubscriptions() {
+        let subBrands = BrandLogoCatalog.brands(for: .subscriptions)
+        for brand in subBrands {
+            #expect(brand.categoryGroup == .subscriptions, "\(brand) should have category .subscriptions")
+        }
+        #expect(subBrands.contains(.netflix))
+        #expect(subBrands.contains(.spotify))
+    }
+
+    @Test("brands(for: .utilities) solo contiene telecos y energía")
+    func brandsForUtilities() {
+        let utilBrands = BrandLogoCatalog.brands(for: .utilities)
+        for brand in utilBrands {
+            #expect(brand.categoryGroup == .utilities, "\(brand) should have category .utilities")
+        }
+        #expect(utilBrands.contains(.movistar))
+        #expect(utilBrands.contains(.repsol))
+    }
+
+    @Test("brands(for: .other) devuelve todas las marcas")
+    func brandsForOther() {
+        let otherBrands = BrandLogoCatalog.brands(for: .other)
+        // Debería devolver todas las marcas cuando la categoría no tiene asignación específica
+        #expect(otherBrands.count == BrandLogoCatalog.Brand.allCases.count)
+    }
+
     @Test("Reconoce variantes reales de restaurantes y cafeterías en España")
     func recognizesRestaurants() {
         let cases: [(String, BrandLogoCatalog.Brand)] = [

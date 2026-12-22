@@ -354,6 +354,7 @@ struct TransactionDetailView: View {
     @State private var showBrandSheet = false
     @State private var selectedBrand: BrandLogoCatalog.Brand?
     @State private var customAlias: String = ""
+    @State private var lastSelectedCategory: TransactionCategory?
 
     init(
         transaction: Transaction,
@@ -366,6 +367,7 @@ struct TransactionDetailView: View {
         self.allTransactions = allTransactions
         self.rules = rules
         _selectedCategory = State(initialValue: transaction.category)
+        _lastSelectedCategory = State(initialValue: transaction.category)
     }
 
     private var isDiscreet: Bool { appState.isDiscreetMode }
@@ -390,6 +392,15 @@ struct TransactionDetailView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Cerrar") { dismiss() }
                 }
+            }
+            .onChange(of: selectedCategory) { _, newCategory in
+                // Si la marca seleccionada no pertenece a la nueva categoría, resetearla
+                if let brand = selectedBrand,
+                   brand.categoryGroup != newCategory {
+                    selectedBrand = nil
+                    customAlias = ""
+                }
+                lastSelectedCategory = newCategory
             }
         }
     }
@@ -536,7 +547,7 @@ struct TransactionDetailView: View {
                             customAlias = ""
                         }
                         Divider()
-                        ForEach(BrandLogoCatalog.Brand.allCases) { brand in
+                        ForEach(BrandLogoCatalog.brands(for: selectedCategory)) { brand in
                             Button(brand.displayName) {
                                 selectedBrand = brand
                                 customAlias = ""

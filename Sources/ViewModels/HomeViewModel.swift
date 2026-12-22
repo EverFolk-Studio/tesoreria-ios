@@ -75,7 +75,7 @@ final class HomeViewModel {
 
     // MARK: - Movimientos recientes
 
-    /// Movimientos recientes (excluye cuentas de préstamo para no mezclar deuda con liquidez diaria).
+    /// Movimientos recientes (excluye cuentas de préstamo y traspasos internos).
     func recentTransactions(
         _ transactions: [Transaction],
         connections: [BankConnection],
@@ -85,6 +85,7 @@ final class HomeViewModel {
             guard transaction.amount != 0 else { return false }
             guard let account = transaction.account else { return false }
             if account.kind == .loan { return false }
+            if transaction.isInternalTransfer { return false }
             if let selectedBankID {
                 return account.connection?.id == selectedBankID
             }

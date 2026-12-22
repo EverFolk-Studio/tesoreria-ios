@@ -88,6 +88,33 @@ enum BrandLogoCatalog: Sendable {
         case fiveGuys
         case rodilla
 
+        // MARK: - Grupo de categoría
+
+        /// Categoría de transacción a la que pertenece esta marca.
+        var categoryGroup: TransactionCategory {
+            switch self {
+            case .mcdonalds, .burgerKing, .fosterHollywood, .kfc, .telepizza,
+                 .dominosPizza, .starbucks, .tacoBell, .vips, .cientoMontaditos,
+                 .goikoGrill, .tagliatella, .popeyes, .fiveGuys, .rodilla:
+                return .dining
+            case .mercadona, .carrefour, .lidl, .aldi, .dia, .alcampo,
+                 .hipercorte, .elcorteingles, .eroski, .consum, .ahorramas,
+                 .bonpreu, .bmSupermercados:
+                return .groceries
+            case .netflix, .hboMax, .disneyPlus, .primeVideo, .spotify, .appleOne,
+                 .youtubePremium, .dazn, .filmin, .playstationPlus, .xboxGamePass,
+                 .nintendo, .audible, .ovh, .cloudflare, .hetzner, .digitalOcean,
+                 .github, .chatGPT, .claude, .googleOne, .dropbox, .notion,
+                 .adobe, .onePassword:
+                return .subscriptions
+            case .movistar, .digi, .vodafone, .orange, .pepephone, .o2, .lowi,
+                 .iberdrola, .endesa, .naturgy, .repsol:
+                return .utilities
+            case .basicFit, .vivaGym, .glovo, .uberOne:
+                return .other
+            }
+        }
+
         var id: String { rawValue }
     }
 
@@ -245,6 +272,13 @@ enum BrandLogoCatalog: Sendable {
             return brand
         }
         return brand(for: transaction.remittance)
+    }
+
+    /// Devuelve solo las marcas de la categoría indicada, o todas las marcas si la categoría no tiene asignación específica.
+    static func brands(for category: TransactionCategory) -> [Brand] {
+        guard category != .other else { return Brand.allCases }
+        let filtered = Brand.allCases.filter { $0.categoryGroup == category }
+        return filtered.isEmpty ? Brand.allCases : filtered
     }
 }
 

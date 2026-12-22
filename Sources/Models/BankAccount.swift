@@ -152,7 +152,12 @@ final class BankAccount {
         kind.isLiability ? balance.absoluteValue : 0
     }
 
+    var customAlias: String? = nil
+
     var displayName: String {
+        if let alias = customAlias, !alias.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return alias.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty { return trimmed }
         if let product, !product.isEmpty { return product }

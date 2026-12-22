@@ -17,6 +17,9 @@ struct HomeView: View {
 
     @State private var viewModel = HomeViewModel()
     @State private var actionErrorMessage: String?
+    @State private var showCustomAliasEditor = false
+    @State private var aliasEditorAccount: BankAccount?
+    @State private var aliasEditorCustomAlias: String = ""
 
     private var isDiscreet: Bool { appState.isDiscreetMode }
     private var activeConnections: [BankConnection] { viewModel.activeConnections(connections) }
@@ -60,6 +63,9 @@ struct HomeView: View {
             .onChange(of: connections.map(\.id)) { _, _ in
                 viewModel.reconcileSelection(with: connections)
             }
+            .sheet(isPresented: $showCustomAliasEditor, content: {
+                customAliasEditor
+            })
         }
     }
 
@@ -345,7 +351,7 @@ struct HomeView: View {
     }
 
     // MARK: - Mazo Wallet
-
+    
     private var walletSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             SectionHeader(title: "Tus bancos", subtitle: "Toca una tarjeta para ver sus cuentas")
@@ -361,6 +367,11 @@ struct HomeView: View {
                             withAnimation(.spring(response: 0.36, dampingFraction: 0.84)) {
                                 viewModel.toggleExpanded(connection.id)
                             }
+                        },
+                        onShowCustomAlias: { account in
+                            aliasEditorAccount = account
+                            aliasEditorCustomAlias = account.customAlias ?? ""
+                            showCustomAliasEditor = true
                         }
                     )
                     .shadow(color: .black.opacity(index == 0 ? 0.12 : 0.22), radius: 10, x: 0, y: -3)
@@ -576,4 +587,47 @@ struct HomeView: View {
             actionErrorMessage = "No se pudieron cargar los datos demo: \(error.localizedDescription)"
         }
     }
+
+    // MARK: - Editor de alias personalizado
+
+    private var customAliasEditor: some View {
+        VStack(spacing: 16) {
+            HStack {
+                Text("Alias personalizado para \(aliasEditorAccount?.displayName ?? "")")
+                    .font(.headline)
+                Spacer()
+            }
+            TextField("Ej. Cuenta Nómina, Ahorro", text: $aliasEditorCustomAlias)
+                .textFieldStyle(.roundedBorder)
+                .frame(height: 44)
+                .multilineTextAlignment(.center)
+            HStack(spacing: 16) {
+                Button("Cancelar") {
+                    showCustomAliasEditor = false
+                    aliasEditorAccount = nil
+                    aliasEditorCustomAlias = ""
+                }
+                .buttonStyle(.bordered)
+                .keyboardType(.default)
+                Button("Guardar") {
+                    if !aliasEditorCustomAlias.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        aliasEditorAccount?.customAlias = aliasEditorCustomAlias
+                    } else {
+                        aliasEditorAccount?.customAlias = nil
+                    }
+                    showCustomAliasEditor = false
+                    aliasEditorAccount = nil
+                    aliasEditorCustomAlias = ""
+                    // Force refresh to show the new alias
+                    viewModel.reconcileSelection(with: connections)
+                }
+                .buttonStyle(.borderedProminent)
+            }
+        }
+        .padding()
+        .background(Color.huchaBackground)
+        .cornerRadius(16)
+        .padding(32)
+    }
+
 }

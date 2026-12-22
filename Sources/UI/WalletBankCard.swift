@@ -6,6 +6,7 @@ struct WalletBankCard: View {
     let isExpanded: Bool
     let isDiscreet: Bool
     let onToggle: () -> Void
+    let onShowCustomAlias: (BankAccount) -> Void
 
     private var cardColor: Color {
         BankPalette.color(for: connection.aspspName)
@@ -148,9 +149,30 @@ struct WalletBankCard: View {
                 .frame(width: 28, height: 28)
                 .background(Circle().fill(Color.white.opacity(0.16)))
             VStack(alignment: .leading, spacing: 1) {
-                Text(account.displayName)
-                    .font(.footnote.weight(.semibold))
-                    .lineLimit(1)
+                HStack(spacing: 4) {
+                    Text(account.displayName)
+                        .font(.footnote.weight(.semibold))
+                        .lineLimit(1)
+                    if account.customAlias != nil {
+                        Button {
+                            // Borrar alias personalizado
+                            account.customAlias = nil
+                        } label: {
+                            Image(systemName: "clear.fill")
+                                .font(.caption2)
+                                .foregroundStyle(.red)
+                                .frame(width: 22, height: 22)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    Button(action: { onShowCustomAlias(account) }) {
+                        Image(systemName: "pencil")
+                            .font(.caption2)
+                            .foregroundStyle(.primary)
+                            .frame(width: 22, height: 22)
+                    }
+                    .buttonStyle(.plain)
+                }
                 Text(accountSubtitle(account))
                     .font(.caption2)
                     .opacity(0.78)
@@ -166,6 +188,7 @@ struct WalletBankCard: View {
         }
         .foregroundStyle(.white)
         .accessibilityElement(children: .combine)
+        .contentShape(Rectangle())
     }
 
     private func accountSubtitle(_ account: BankAccount) -> String {

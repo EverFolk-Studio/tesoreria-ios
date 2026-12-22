@@ -898,8 +898,8 @@ private enum BrandLogoRenderer {
         fillBackground(&context, 0xDA291C, 0xFFC72C)
 
         // Arcos dorados simples: dos rectángulos superiores
-        var topArcLeft = Path(CGRect(x: 23, y: 22, width: 25, height: 12))
-        var topArcRight = Path(CGRect(x: 52, y: 22, width: 25, height: 12))
+        let topArcLeft = Path(CGRect(x: 23, y: 22, width: 25, height: 12))
+        let topArcRight = Path(CGRect(x: 52, y: 22, width: 25, height: 12))
         context.fill(topArcLeft, with: .color(Color.white.opacity(0.9)))
         context.fill(topArcRight, with: .color(Color.white.opacity(0.9)))
 
