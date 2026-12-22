@@ -43,13 +43,31 @@ final class BankAuthSessionManager: NSObject, ASWebAuthenticationPresentationCon
     private(set) var errorMessage: String?
 
     @ObservationIgnored private var activeSession: ASWebAuthenticationSession?
+    @ObservationIgnored private var pendingContinuation: CheckedContinuation<URL, Error>?
 
     func clearLastCallback() {
         lastCallbackURL = nil
         errorMessage = nil
     }
 
-    /// Lanza la web de autorización del banco y espera al callback `tesoreria://callback`.
+    private func resumePending(with result: Result<URL, Error>) {
+        guard let continuation = pendingContinuation else { return }
+        pendingContinuation = nil
+        let session = activeSession
+        activeSession = nil
+        session?.cancel()
+        switch result {
+        case .success(let url):
+            lastCallbackURL = url
+            errorMessage = nil
+            continuation.resume(returning: url)
+        case .failure(let error):
+            continuation.resume(throwing: error)
+        }
+    }
+
+    /// Lanza la web de autorización del banco y espera al callback `tesoreria://callback`
+    /// tanto desde `ASWebAuthenticationSession` como desde `onOpenURL` (app-switching en bancos ES).
     func authorize(url: URL, callbackURLScheme: String = "tesoreria") async throws -> URL {
         isAuthenticating = true
         errorMessage = nil
@@ -57,40 +75,40 @@ final class BankAuthSessionManager: NSObject, ASWebAuthenticationPresentationCon
         defer {
             isAuthenticating = false
             activeSession = nil
+            pendingContinuation = nil
         }
 
         return try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<URL, Error>) in
+            pendingContinuation = continuation
             let session = ASWebAuthenticationSession(
                 url: url,
                 callbackURLScheme: callbackURLScheme
             ) { [weak self] callbackURL, error in
                 Task { @MainActor [weak self] in
-                    self?.activeSession = nil
+                    guard let self else { return }
                     if let callbackURL {
-                        self?.lastCallbackURL = callbackURL
-                        continuation.resume(returning: callbackURL)
+                        self.resumePending(with: .success(callbackURL))
                         return
                     }
                     if let authError = error as? ASWebAuthenticationSessionError, authError.code == .canceledLogin {
-                        continuation.resume(throwing: BankAuthError.cancelled)
+                        self.resumePending(with: .failure(BankAuthError.cancelled))
                         return
                     }
                     let message = error?.localizedDescription ?? "Autorización no completada"
-                    self?.errorMessage = message
-                    continuation.resume(throwing: BankAuthError.providerError(message))
+                    self.errorMessage = message
+                    self.resumePending(with: .failure(BankAuthError.providerError(message)))
                 }
             }
             session.presentationContextProvider = self
             session.prefersEphemeralWebBrowserSession = false
             activeSession = session
             if !session.start() {
-                activeSession = nil
-                continuation.resume(throwing: BankAuthError.sessionStartFailed)
+                resumePending(with: .failure(BankAuthError.sessionStartFailed))
             }
         }
     }
 
-    /// Manejo de `onOpenURL`: valida `tesoreria://callback`, guarda el callback y extrae el `code`.
+    /// Manejo de `onOpenURL`: valida `tesoreria://callback`, reanuda la sesión pendiente si existe y extrae el `code`.
     @discardableResult
     func handleIncomingURL(_ url: URL) -> AuthCallback? {
         guard Self.isValidCallbackURL(url) else { return nil }
@@ -98,9 +116,11 @@ final class BankAuthSessionManager: NSObject, ASWebAuthenticationPresentationCon
         do {
             let callback = try Self.parseCallback(from: url)
             errorMessage = nil
+            resumePending(with: .success(url))
             return callback
         } catch {
             errorMessage = error.localizedDescription
+            resumePending(with: .failure(error))
             return nil
         }
     }
