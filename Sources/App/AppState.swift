@@ -99,9 +99,9 @@ final class AppState {
         return success
     }
 
-    // MARK: - Callbacks OAuth (hucha://callback)
+    // MARK: - Callbacks OAuth (tesoreria://callback)
 
-    /// Punto de entrada de `onOpenURL`. Acepta `hucha://callback?...`.
+    /// Punto de entrada de `onOpenURL`. Acepta `tesoreria://callback?...`.
     @discardableResult
     func handleIncomingURL(_ url: URL) -> Bool {
         guard BankAuthSessionManager.isValidCallbackURL(url) else { return false }

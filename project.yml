@@ -18,7 +18,7 @@ settings:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
     DEVELOPMENT_TEAM: ""
-    HUCHA_BUNDLE_ID: es.everfolkstudio.Tesoreria
+    TESORERIA_BUNDLE_ID: es.everfolkstudio.Tesoreria
     MARKETING_VERSION: "0.9.0"
     CURRENT_PROJECT_VERSION: "3"
     CODE_SIGN_STYLE: Automatic
@@ -48,7 +48,7 @@ targets:
           - CFBundleTypeRole: Editor
             CFBundleURLName: es.everfolkstudio.Tesoreria
             CFBundleURLSchemes:
-              - hucha
+              - tesoreria
         NSFaceIDUsageDescription: "Tesorería usa Face ID para desbloquear tus datos financieros sin salir del dispositivo."
         BGTaskSchedulerPermittedIdentifiers:
           - es.everfolkstudio.Tesoreria.refresh
@@ -58,7 +58,7 @@ targets:
         UILaunchScreen: {}
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: "$(HUCHA_BUNDLE_ID)"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(TESORERIA_BUNDLE_ID)"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
@@ -90,7 +90,7 @@ targets:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: "$(HUCHA_BUNDLE_ID).widget"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(TESORERIA_BUNDLE_ID).widget"
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: HuchaWidget/HuchaWidget.entitlements
@@ -108,7 +108,7 @@ targets:
       - target: Hucha
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: "$(HUCHA_BUNDLE_ID).tests"
+        PRODUCT_BUNDLE_IDENTIFIER: "$(TESORERIA_BUNDLE_ID).tests"
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Hucha.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hucha"

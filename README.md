@@ -38,7 +38,7 @@
 
 - **Conexión PSD2 Solo Lectura (AISP):**
   - Catálogo dinámico de bancos españoles (`GET /aspsps?country=ES`) vía Enable Banking (BBVA, CaixaBank, imagin, Santander, Openbank, Sabadell, ING, Bankinter, Abanca, Cajamar, Caja Rural, MyInvestor, Revolut, N26, etc.).
-  - Autorización oficial mediante `ASWebAuthenticationSession` (`hucha://callback`) y control de caducidad del consentimiento (90–180 días).
+  - Autorización oficial mediante `ASWebAuthenticationSession` (`tesoreria://callback`) y control de caducidad del consentimiento (90–180 días).
   - Firma JWT (`RS256`) local en el dispositivo con `Security` (`SecKey`) usando tu clave `.pem` guardada en el **Keychain de iOS**.
 - **Portada Híbrida Wallet + Movimientos:**
   - Mazo de tarjetas por banco estilo Apple Wallet, **pills horizontales de filtro por banco** y lista de movimientos individuales directamente en Inicio.
@@ -78,7 +78,7 @@
    ```bash
    cp Local.xcconfig.example Local.xcconfig
    ```
-   y define tu `DEVELOPMENT_TEAM` y `HUCHA_BUNDLE_ID`.
+   y define tu `DEVELOPMENT_TEAM` y `TESORERIA_BUNDLE_ID`.
 3. Genera el proyecto Xcode y compila:
    ```bash
    xcodegen generate

@@ -170,7 +170,7 @@ final class SettingsViewModel {
         return aspsps.filter { $0.name.foldedForMatching.contains(query) }
     }
 
-    /// Flujo completo: `/auth` → `ASWebAuthenticationSession` → callback `hucha://callback` → `/sessions`.
+    /// Flujo completo: `/auth` → `ASWebAuthenticationSession` → callback `tesoreria://callback` → `/sessions`.
     @discardableResult
     func connect(
         aspsp: ASPSP,

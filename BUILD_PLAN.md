@@ -4,7 +4,7 @@
 - **Fase:** v1 + Previsión de Recibos (`BillForecastEngine`), Categorización Inteligente (`SmartCategorizer`), Logos de Marcas y **Logos Vectoriales de Bancos Españoles** (`BankLogoCatalog` + `BankLogoView`, 21 entidades offline con fallback de monograma) verificados en `iPhone 18 Pro` (73/73 tests pasando, 0 errores, 0 warnings).
 - **Siguiente paso:** Revisar en Simulator con Modo Demo los logos bancarios en tarjetas Wallet, pills de Inicio, Préstamos y Ajustes/wizard; en dispositivo real con iOS 26+ comprobar Apple Intelligence.
 - **Plataforma:** iOS 17+ (Swift 6 / SwiftUI / SwiftData / WidgetKit), 100 % local en iPhone.
-- **Marca visible:** Nombre de app, textos de UI y widget actualizados a **Tesorería**; identificadores internos (`Hucha`, bundle, App Group, URL scheme `hucha://callback`) intactos.
+- **Marca visible:** Nombre de app, textos de UI y widget actualizados a **Tesorería**; identificadores internos (`Tesoreria`, bundle, App Group, URL scheme `tesoreria://callback`) intactos.
 
 ---
 
@@ -32,7 +32,7 @@
 - [x] Ejecutar `ui-ux-pro-max` y cerrar propuesta híbrida en `design-system/MASTER.md`.
 
 ### Fase 2: Esqueleto del Proyecto iOS y Capa de Datos
-- [x] Crear `project.yml` (XcodeGen) con `Info.plist` (Custom URL Scheme `hucha://callback`, Face ID, BackgroundTasks).
+- [x] Crear `project.yml` (XcodeGen) con `Info.plist` (Custom URL Scheme `tesoreria://callback`, Face ID, BackgroundTasks).
 - [x] Implementar modelos SwiftData (`BankConnection`, `BankAccount`, `Transaction`, `CategoryRule`, `Budget`, `SubscriptionItem`, `Loan`).
 - [x] Implementar `KeychainService` y `BiometricAuthService` (Face ID).
 - [x] Implementar `DemoDataSeeder` para pruebas completas en Simulator sin banco real.
@@ -40,7 +40,7 @@
 ### Fase 3: Integración Enable Banking (PSD2 Solo Lectura)
 - [x] Implementar `JWTGenerator` (firma RS256 local con clave `.pem` en Keychain).
 - [x] Implementar `EnableBankingClient` (`/aspsps?country=ES`, `/auth`, `/sessions`, `/accounts/{id}/balances`, `/accounts/{id}/transactions`).
-- [x] Implementar flujo OAuth/SCA con `ASWebAuthenticationSession` y captura de `hucha://callback`.
+- [x] Implementar flujo OAuth/SCA con `ASWebAuthenticationSession` y captura de `tesoreria://callback`.
 - [x] Implementar `SyncCoordinator` + `BGAppRefreshTask` + control de caducidad de consentimientos.
 
 ### Fase 4: Motor Financiero Local

@@ -31,7 +31,7 @@
 			<string>es.everfolkstudio.Tesoreria</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>hucha</string>
+				<string>tesoreria</string>
 			</array>
 		</dict>
 	</array>

@@ -72,7 +72,7 @@ struct HuchaWidgetEntryView: View {
         .containerBackground(for: .widget) {
             Color(uiColor: .secondarySystemGroupedBackground)
         }
-        .widgetURL(URL(string: "hucha://inicio"))
+        .widgetURL(URL(string: "tesoreria://inicio"))
     }
 }
 

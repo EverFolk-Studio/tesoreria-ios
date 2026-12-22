@@ -4,7 +4,7 @@ import Foundation
 /// Solo se guarda un resumen agregado; nunca credenciales ni tokens.
 enum SharedWidgetStore {
     static let appGroupID = "group.es.everfolkstudio.Tesoreria"
-    static let summaryKey = "hucha.widget.summary"
+    static let summaryKey = "tesoreria.widget.summary"
     static let widgetKind = "HuchaWidget"
 
     private static func defaults() -> UserDefaults {

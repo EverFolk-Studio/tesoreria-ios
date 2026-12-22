@@ -360,14 +360,14 @@ struct EnableBankingParsingTests {
 
     // MARK: - Callback OAuth / SCA
 
-    @Test("Parsea el callback hucha://callback válido con y sin state")
+    @Test("Parsea el callback tesoreria://callback válido con y sin state")
     func parsesValidCallback() throws {
-        let full = try #require(URL(string: "hucha://callback?code=abc123&state=state-xyz"))
+        let full = try #require(URL(string: "tesoreria://callback?code=abc123&state=state-xyz"))
         #expect(BankAuthSessionManager.isValidCallbackURL(full))
         let parsed = try BankAuthSessionManager.parseCallback(from: full)
         #expect(parsed == AuthCallback(code: "abc123", state: "state-xyz"))
 
-        let minimal = try #require(URL(string: "hucha://callback?code=only-code"))
+        let minimal = try #require(URL(string: "tesoreria://callback?code=only-code"))
         let parsedMinimal = try BankAuthSessionManager.parseCallback(from: minimal)
         #expect(parsedMinimal == AuthCallback(code: "only-code", state: nil))
 
@@ -381,8 +381,8 @@ struct EnableBankingParsingTests {
     @Test("Rechaza URLs que no son el callback de Hucha")
     func rejectsInvalidCallbackURL() {
         let https = URL(string: "https://callback?code=abc")!
-        let otherHost = URL(string: "hucha://other?code=abc")!
-        let noHost = URL(string: "hucha:///callback?code=abc")!
+        let otherHost = URL(string: "tesoreria://other?code=abc")!
+        let noHost = URL(string: "tesoreria:///callback?code=abc")!
 
         #expect(!BankAuthSessionManager.isValidCallbackURL(https))
         #expect(!BankAuthSessionManager.isValidCallbackURL(otherHost))
@@ -401,22 +401,22 @@ struct EnableBankingParsingTests {
 
     @Test("Detecta errores del proveedor y código ausente")
     func detectsProviderErrorsAndMissingCode() throws {
-        let providerError = URL(string: "hucha://callback?error=access_denied&error_description=User%20denied")!
+        let providerError = URL(string: "tesoreria://callback?error=access_denied&error_description=User%20denied")!
         #expect(throws: BankAuthError.providerError("User denied")) {
             try BankAuthSessionManager.parseCallback(from: providerError)
         }
 
-        let providerErrorNoDescription = URL(string: "hucha://callback?error=access_denied")!
+        let providerErrorNoDescription = URL(string: "tesoreria://callback?error=access_denied")!
         #expect(throws: BankAuthError.providerError("access_denied")) {
             try BankAuthSessionManager.parseCallback(from: providerErrorNoDescription)
         }
 
-        let missingCode = URL(string: "hucha://callback?state=state-xyz")!
+        let missingCode = URL(string: "tesoreria://callback?state=state-xyz")!
         #expect(throws: BankAuthError.missingCode) {
             try BankAuthSessionManager.parseCallback(from: missingCode)
         }
 
-        let emptyCode = URL(string: "hucha://callback?code=&state=state-xyz")!
+        let emptyCode = URL(string: "tesoreria://callback?code=&state=state-xyz")!
         #expect(throws: BankAuthError.missingCode) {
             try BankAuthSessionManager.parseCallback(from: emptyCode)
         }
@@ -443,11 +443,11 @@ struct EnableBankingParsingTests {
         let router = AuthCallbackRouter()
 
         // Otras URLs de la app (widget, etc.) no se consumen como callback.
-        #expect(!router.handle(URL(string: "hucha://inicio")!))
+        #expect(!router.handle(URL(string: "tesoreria://inicio")!))
         #expect(router.lastCallback == nil)
         #expect(router.handle(URL(string: "https://example.com")!) == false)
 
-        let successURL = try #require(URL(string: "hucha://callback?code=ok-code&state=s1"))
+        let successURL = try #require(URL(string: "tesoreria://callback?code=ok-code&state=s1"))
         #expect(router.handle(successURL))
         #expect(router.lastCallback == AuthCallback(code: "ok-code", state: "s1"))
         #expect(router.lastError == nil)
@@ -459,7 +459,7 @@ struct EnableBankingParsingTests {
         #expect(router.lastURL == nil)
 
         // Callback con error del banco: se enruta, sin callback y con mensaje de error.
-        let errorURL = try #require(URL(string: "hucha://callback?error=access_denied"))
+        let errorURL = try #require(URL(string: "tesoreria://callback?error=access_denied"))
         #expect(router.handle(errorURL))
         #expect(router.lastCallback == nil)
         #expect(router.lastError == BankAuthError.providerError("access_denied").errorDescription)

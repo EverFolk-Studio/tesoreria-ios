@@ -10,7 +10,7 @@
 - **Sin servidor intermedio:**
   - La clave privada RSA (`.pem`), el `Application ID` de Enable Banking y los tokens de sesión se almacenan cifrados en el **Keychain de iOS**.
   - Los JWT (`RS256`) para autenticar peticiones a `api.enablebanking.com` se firman localmente en el dispositivo usando `Security` (`SecKey`).
-  - Flujo de autorización bancaria mediante `ASWebAuthenticationSession` y *Custom URL Scheme* (`hucha://callback`).
+  - Flujo de autorización bancaria mediante `ASWebAuthenticationSession` y *Custom URL Scheme* (`tesoreria://callback`).
 - **Persistencia local:** **SwiftData** en el iPhone (con arquitectura preparada para futura sincronización privada iCloud/CloudKit).
 - **Bloqueo biométrico:** Protección de acceso mediante **Face ID / Touch ID** (con fallback a código del dispositivo).
 - **Sincronización:** Al abrir la app, pull-to-refresh manual y tareas periódicas en segundo plano (`BGAppRefreshTask`).

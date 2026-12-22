@@ -17,7 +17,7 @@ struct HuchaApp: App {
             SubscriptionItem.self,
             Loan.self
         ])
-        let configuration = ModelConfiguration("Hucha", schema: schema)
+        let configuration = ModelConfiguration("Tesoreria", schema: schema)
         do {
             container = try ModelContainer(for: schema, configurations: [configuration])
         } catch {

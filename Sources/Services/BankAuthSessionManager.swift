@@ -34,7 +34,7 @@ struct AuthCallback: Sendable, Equatable {
     let state: String?
 }
 
-/// Gestiona el flujo OAuth/SCA con `ASWebAuthenticationSession` y el callback `hucha://callback`.
+/// Gestiona el flujo OAuth/SCA con `ASWebAuthenticationSession` y el callback `tesoreria://callback`.
 @MainActor
 @Observable
 final class BankAuthSessionManager: NSObject, ASWebAuthenticationPresentationContextProviding {
@@ -49,8 +49,8 @@ final class BankAuthSessionManager: NSObject, ASWebAuthenticationPresentationCon
         errorMessage = nil
     }
 
-    /// Lanza la web de autorización del banco y espera al callback `hucha://callback`.
-    func authorize(url: URL, callbackURLScheme: String = "hucha") async throws -> URL {
+    /// Lanza la web de autorización del banco y espera al callback `tesoreria://callback`.
+    func authorize(url: URL, callbackURLScheme: String = "tesoreria") async throws -> URL {
         isAuthenticating = true
         errorMessage = nil
         lastCallbackURL = nil
@@ -90,7 +90,7 @@ final class BankAuthSessionManager: NSObject, ASWebAuthenticationPresentationCon
         }
     }
 
-    /// Manejo de `onOpenURL`: valida `hucha://callback`, guarda el callback y extrae el `code`.
+    /// Manejo de `onOpenURL`: valida `tesoreria://callback`, guarda el callback y extrae el `code`.
     @discardableResult
     func handleIncomingURL(_ url: URL) -> AuthCallback? {
         guard Self.isValidCallbackURL(url) else { return nil }
@@ -106,10 +106,10 @@ final class BankAuthSessionManager: NSObject, ASWebAuthenticationPresentationCon
     }
 
     static func isValidCallbackURL(_ url: URL) -> Bool {
-        url.scheme?.lowercased() == "hucha" && url.host?.lowercased() == "callback"
+        url.scheme?.lowercased() == "tesoreria" && url.host?.lowercased() == "callback"
     }
 
-    /// Parsea `hucha://callback?code=...&state=...` y detecta errores del proveedor.
+    /// Parsea `tesoreria://callback?code=...&state=...` y detecta errores del proveedor.
     static func parseCallback(from url: URL) throws -> AuthCallback {
         guard isValidCallbackURL(url) else { throw BankAuthError.invalidCallback }
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
@@ -155,7 +155,7 @@ final class AuthCallbackRouter {
     private(set) var lastCallback: AuthCallback?
     private(set) var lastError: String?
 
-    /// Procesa `hucha://callback`. Devuelve `true` si la URL pertenece a Hucha.
+    /// Procesa `tesoreria://callback`. Devuelve `true` si la URL pertenece a Tesorería.
     @discardableResult
     func handle(_ url: URL) -> Bool {
         guard BankAuthSessionManager.isValidCallbackURL(url) else { return false }
