@@ -349,17 +349,24 @@ struct HomeView: View {
     private var walletSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             SectionHeader(title: "Tus bancos", subtitle: "Toca una tarjeta para ver sus cuentas")
-            ForEach(activeConnections) { connection in
-                WalletBankCard(
-                    connection: connection,
-                    isExpanded: viewModel.isExpanded(connection.id),
-                    isDiscreet: isDiscreet,
-                    onToggle: {
-                        withAnimation(.snappy(duration: 0.25)) {
-                            viewModel.toggleExpanded(connection.id)
+            VStack(spacing: activeConnections.count > 1 ? -96 : 0) {
+                ForEach(Array(activeConnections.enumerated()), id: \.element.id) { index, connection in
+                    let expanded = viewModel.isExpanded(connection.id)
+                    let isLast = index == activeConnections.count - 1
+                    WalletBankCard(
+                        connection: connection,
+                        isExpanded: expanded,
+                        isDiscreet: isDiscreet,
+                        onToggle: {
+                            withAnimation(.spring(response: 0.36, dampingFraction: 0.84)) {
+                                viewModel.toggleExpanded(connection.id)
+                            }
                         }
-                    }
-                )
+                    )
+                    .shadow(color: .black.opacity(index == 0 ? 0.12 : 0.22), radius: 10, x: 0, y: -3)
+                    .padding(.bottom, expanded && !isLast ? 108 : 0)
+                    .zIndex(Double(index))
+                }
             }
         }
     }

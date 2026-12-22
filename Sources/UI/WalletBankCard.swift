@@ -59,6 +59,11 @@ struct WalletBankCard: View {
                                 .opacity(0.82)
                         }
                         Spacer(minLength: 8)
+                        Text(HuchaFormat.currency(headlineAmount, masked: isDiscreet))
+                            .font(.subheadline.weight(.bold))
+                            .monospacedDigit()
+                            .lineLimit(1)
+                            .foregroundStyle(showsLiquidity ? Color.white.opacity(0.95) : Color(hex: 0xFECACA))
                     }
 
                     VStack(alignment: .leading, spacing: 2) {
