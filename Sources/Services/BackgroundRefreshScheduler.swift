@@ -30,7 +30,7 @@ private struct UncheckedTaskBox: @unchecked Sendable {
 /// Registro y planificación de la sincronización periódica (`BGAppRefreshTask`).
 @MainActor
 enum BackgroundRefreshScheduler {
-    static let taskIdentifier = "com.hucha.app.refresh"
+    static let taskIdentifier = "es.everfolkstudio.Tesoreria.refresh"
     static let minimumInterval: TimeInterval = 30 * 60
 
     /// Debe llamarse una sola vez al arrancar la app, antes de terminar `application(_:didFinishLaunching:)`.

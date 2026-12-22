@@ -4,7 +4,7 @@
 <dict>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.hucha.app.refresh</string>
+		<string>es.everfolkstudio.Tesoreria.refresh</string>
 	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>es</string>
@@ -28,7 +28,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.hucha.app</string>
+			<string>es.everfolkstudio.Tesoreria</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>hucha</string>

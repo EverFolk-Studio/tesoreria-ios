@@ -31,7 +31,7 @@ enum KeychainKey {
 final class KeychainService: Sendable {
     let service: String
 
-    init(service: String = "com.hucha.app.credentials") {
+    init(service: String = "es.everfolkstudio.Tesoreria.credentials") {
         self.service = service
     }
 

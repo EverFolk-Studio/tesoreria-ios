@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.hucha.shared</string>
+		<string>group.es.everfolkstudio.Tesoreria</string>
 	</array>
 </dict>
 </plist>

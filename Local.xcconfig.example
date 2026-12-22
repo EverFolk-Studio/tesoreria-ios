@@ -5,4 +5,4 @@
 DEVELOPMENT_TEAM = YOUR_TEAM_ID
 
 // Bundle ID base. El widget usará este mismo valor con sufijo .widget.
-HUCHA_BUNDLE_ID = com.yourname.hucha
+HUCHA_BUNDLE_ID = com.yourname.tesoreria
