@@ -1,0 +1,8 @@
+// Copia este archivo a Local.xcconfig y rellena tus valores locales.
+// Local.xcconfig está ignorado por git y nunca debe contener datos personales.
+
+// Team ID de tu cuenta de desarrollador Apple (déjalo vacío para Simulator).
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+
+// Bundle ID base. El widget usará este mismo valor con sufijo .widget.
+HUCHA_BUNDLE_ID = com.yourname.hucha

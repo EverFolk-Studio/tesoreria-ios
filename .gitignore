@@ -1,0 +1,13 @@
+# Local
+Local.xcconfig
+
+# Xcode
+*.xcodeproj/xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+build_local/
+*.xcresult
+
+# macOS
+.DS_Store
