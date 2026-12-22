@@ -209,38 +209,73 @@ struct EnableBankingWizardView: View {
 
     private var bankListSection: some View {
         Section {
-            if viewModel.filteredASPSPs.isEmpty {
-                Text("Ningún banco coincide con «\(viewModel.aspspSearchText)».")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            } else {
-                ForEach(viewModel.filteredASPSPs) { aspsp in
-                    Button {
-                        Task { await connect(aspsp) }
-                    } label: {
-                        HStack(spacing: 12) {
-                            BankLogoView(bankName: aspsp.name, size: 38)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(aspsp.name)
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(.primary)
-                                Text(aspsp.beta == true ? "\(aspsp.country) · Beta" : aspsp.country)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                            Spacer(minLength: 6)
-                            if viewModel.isConnecting && viewModel.connectingASPSPName == aspsp.name {
-                                ProgressView()
-                            } else {
-                                Image(systemName: "chevron.right")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.tertiary)
-                            }
+            let searchTrimmed = viewModel.aspspSearchText.trimmingCharacters(in: .whitespacesAndNewlines)
+
+            if !viewModel.aspsps.isEmpty {
+                if searchTrimmed.isEmpty {
+                    // MARK: - Modo búsqueda vacía: "Principales bancos" + DisclosureGroup colapsable
+
+                    // 1. Sección "Principales bancos en España"
+                    if !viewModel.mainASPSPs.isEmpty {
+                        HStack {
+                            Text("Principales bancos en España")
+                                .font(.subheadline.weight(.semibold))
+                            Spacer()
                         }
-                        .contentShape(Rectangle())
+                        .padding(.vertical, 4)
+
+                        ForEach(viewModel.mainASPSPs) { aspsp in
+                            Button {
+                                Task { await connect(aspsp) }
+                            } label: {
+                                bankRow(aspsp)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(viewModel.isConnecting)
+                        }
                     }
-                    .buttonStyle(.plain)
-                    .disabled(viewModel.isConnecting)
+
+                    // 2. DisclosureGroup "Todas las entidades" colapsado por defecto
+                    DisclosureGroup("Todas las entidades (\(viewModel.otherASPSPs.count))") {
+                        ForEach(viewModel.otherASPSPs) { aspsp in
+                            Button {
+                                Task { await connect(aspsp) }
+                            } label: {
+                                bankRow(aspsp)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(viewModel.isConnecting)
+                        }
+                    }
+                    .disclosureGroupStyle(.automatic)
+                } else {
+                    // MARK: - Modo con texto de búsqueda: resultados filtrados directos
+                    if viewModel.filteredASPSPs.isEmpty {
+                        Text("Ningún banco coincide con «\(viewModel.aspspSearchText)».")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ForEach(viewModel.filteredASPSPs) { aspsp in
+                            Button {
+                                Task { await connect(aspsp) }
+                            } label: {
+                                bankRow(aspsp)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(viewModel.isConnecting)
+                        }
+                    }
+                }
+            } else {
+                // No hay bancos cargados aún
+                if searchTrimmed.isEmpty {
+                    Text("Carga el catálogo de bancos para ver la lista.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("Ningún banco coincide con «\(viewModel.aspspSearchText)».")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
             }
         } header: {
@@ -248,6 +283,32 @@ struct EnableBankingWizardView: View {
         } footer: {
             Text("Al tocar un banco se abrirá su web de autorización segura (SCA). Tesorería solo pide permiso de lectura de cuentas, saldos y movimientos. El consentimiento se puede revocar en cualquier momento desde Ajustes.")
         }
+    }
+
+    // MARK: - Helper view para fila de banco
+
+    @ViewBuilder
+    private func bankRow(_ aspsp: ASPSP) -> some View {
+        HStack(spacing: 12) {
+            BankLogoView(bankName: aspsp.name, size: 38)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(aspsp.name)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text(aspsp.beta == true ? "\(aspsp.country) · Beta" : aspsp.country)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 6)
+            if viewModel.isConnecting && viewModel.connectingASPSPName == aspsp.name {
+                ProgressView()
+            } else {
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+        }
+        .contentShape(Rectangle())
     }
 
     private func connect(_ aspsp: ASPSP) async {

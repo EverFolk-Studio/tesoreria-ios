@@ -170,6 +170,16 @@ final class SettingsViewModel {
         return aspsps.filter { $0.name.foldedForMatching.contains(query) }
     }
 
+    /// Bancos del catálogo BankLogoCatalog (con logo reconocible): BBVA, CaixaBank, imagin, Santander, Openbank, Sabadell, ING, Bankinter, Abanca, Cajamar, Caja Rural, MyInvestor, Revolut, N26, etc.
+    var mainASPSPs: [ASPSP] {
+        aspsps.filter { BankLogoCatalog.bank(for: $0.name) != nil }
+    }
+
+    /// Resto de entidades ASPSP que no tienen logo en el catálogo local
+    var otherASPSPs: [ASPSP] {
+        aspsps.filter { BankLogoCatalog.bank(for: $0.name) == nil }
+    }
+
     /// Flujo completo: `/auth` → `ASWebAuthenticationSession` → callback `tesoreria://callback` → `/sessions`.
     @discardableResult
     func connect(
