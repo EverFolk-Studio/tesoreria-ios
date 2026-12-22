@@ -108,6 +108,50 @@ struct BrandLogoCatalogTests {
         #expect(BrandLogoCatalog.normalizedMerchant("") == "")
     }
 
+    @Test("Reconoce variantes reales de restaurantes y cafeterías en España")
+    func recognizesRestaurants() {
+        let cases: [(String, BrandLogoCatalog.Brand)] = [
+            ("MCDONALDS MADRID", .mcdonalds),
+            ("McDonald's", .mcdonalds),
+            ("Mc Donalds", .mcdonalds),
+            ("ARCOS DORADOS", .mcdonalds),
+            ("Burger King España", .burgerKing),
+            ("BURGER KING SPAIN", .burgerKing),
+            ("Burger King", .burgerKing),
+            ("Foster's Hollywood *123", .fosterHollywood),
+            ("FOSTERS HOLLYWOOD", .fosterHollywood),
+            ("Foster Hollywood", .fosterHollywood),
+            ("KFC RESTAURANTE", .kfc),
+            ("KFC", .kfc),
+            ("Kentucky Fried", .kfc),
+            ("TELEPIZZA", .telepizza),
+            ("Telepizza", .telepizza),
+            ("DOMINOS PIZZA", .dominosPizza),
+            ("Domino's Pizza", .dominosPizza),
+            ("STARBUCKS COFFEE", .starbucks),
+            ("Starbucks", .starbucks),
+            ("TACO BELL", .tacoBell),
+            ("Taco Bell", .tacoBell),
+            ("VIPS Smart", .vips),
+            ("VIPS", .vips),
+            ("100 MONTADITOS", .cientoMontaditos),
+            ("100 Montaditos", .cientoMontaditos),
+            ("GOIKO GRILL", .goikoGrill),
+            ("Goiko Grill", .goikoGrill),
+            ("TAGLIATELLA", .tagliatella),
+            ("Tagliatella", .tagliatella),
+            ("POPEYES", .popeyes),
+            ("Popeyes", .popeyes),
+            ("FIVE GUYS", .fiveGuys),
+            ("Five Guys", .fiveGuys),
+            ("RODILLA", .rodilla),
+            ("Rodilla", .rodilla)
+        ]
+        for (input, expected) in cases {
+            #expect(BrandLogoCatalog.brand(for: input) == expected, "Falló el reconocimiento de «\(input)»")
+        }
+    }
+
     @Test("No reconoce comercios genéricos ni variantes ambiguas")
     func rejectsUnknownAndAmbiguous() {
         let unknown = [
@@ -129,7 +173,7 @@ struct BrandLogoCatalogTests {
 
     @Test("Cada marca se reconoce por su propio nombre comercial")
     func selfRecognition() {
-        #expect(BrandLogoCatalog.Brand.allCases.count == 40)
+        #expect(BrandLogoCatalog.Brand.allCases.count == 55)
         for brand in BrandLogoCatalog.Brand.allCases {
             #expect(!brand.displayName.isEmpty)
             #expect(BrandLogoCatalog.brand(for: brand.displayName) == brand, "El nombre «\(brand.displayName)» debería resolver a \(brand)")

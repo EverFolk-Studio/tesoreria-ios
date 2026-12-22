@@ -56,6 +56,23 @@ enum BrandLogoCatalog: Sendable {
         case glovo
         case uberOne
 
+        // Marcas de restaurantes y cafeterías (España)
+        case mcdonalds
+        case burgerKing
+        case fosterHollywood
+        case kfc
+        case telepizza
+        case dominosPizza
+        case starbucks
+        case tacoBell
+        case vips
+        case cientoMontaditos
+        case goikoGrill
+        case tagliatella
+        case popeyes
+        case fiveGuys
+        case rodilla
+
         var id: String { rawValue }
     }
 
@@ -152,7 +169,25 @@ enum BrandLogoCatalog: Sendable {
         Entry(brand: .basicFit, keywords: ["basic fit", "basicfit"]),
         Entry(brand: .vivaGym, keywords: ["vivagym", "viva gym"]),
         Entry(brand: .glovo, keywords: ["glovo", "glovoapp"]),
-        Entry(brand: .uberOne, keywords: ["uber one", "uberone"])
+        Entry(brand: .uberOne, keywords: ["uber one", "uberone"]),
+
+        // Marcas de restaurantes y cafeterías (España)
+        Entry(brand: .mcdonalds, keywords: ["mcdonald", "mcdonalds", "mcdonald s", "mc donalds", "mc donald s", "arcos dorados"]),
+        Entry(brand: .burgerKing, keywords: ["burger king", "burgerking"]),
+        Entry(brand: .fosterHollywood, keywords: ["foster", "fosters", "foster s", "foster hollywood", "fosters hollywood", "foster s hollywood"]),
+        Entry(brand: .kfc, keywords: ["kfc", "kentucky fried"]),
+        Entry(brand: .telepizza, keywords: ["telepizza"]),
+        Entry(brand: .dominosPizza, keywords: ["dominos", "domino pizza", "domino s", "domino's", "dominoes"]),
+        Entry(brand: .starbucks, keywords: ["starbucks"]),
+        Entry(brand: .tacoBell, keywords: ["taco bell", "tacobell"]),
+        Entry(brand: .vips, keywords: ["vips", "vips smart"]),
+        Entry(brand: .cientoMontaditos, keywords: ["100 montaditos", "cien montaditos", "montaditos"]),
+        Entry(brand: .goikoGrill, keywords: ["goiko", "goiko grill"]),
+        Entry(brand: .tagliatella, keywords: ["tagliatella", "la tagliatella"]),
+        Entry(brand: .popeyes, keywords: ["popeyes"]),
+        Entry(brand: .fiveGuys, keywords: ["five guys", "fiveguys"]),
+        Entry(brand: .rodilla, keywords: ["rodilla"])
+
     ]
 
     // MARK: - Reconocimiento
@@ -229,6 +264,21 @@ extension BrandLogoCatalog.Brand {
         case .vivaGym: return "VivaGym"
         case .glovo: return "Glovo"
         case .uberOne: return "Uber One"
+        case .mcdonalds: return "McDonald's"
+        case .burgerKing: return "Burger King"
+        case .fosterHollywood: return "Foster's Hollywood"
+        case .kfc: return "KFC"
+        case .telepizza: return "Telepizza"
+        case .dominosPizza: return "Domino's Pizza"
+        case .starbucks: return "Starbucks"
+        case .tacoBell: return "Taco Bell"
+        case .vips: return "VIPS"
+        case .cientoMontaditos: return "100 Montaditos"
+        case .goikoGrill: return "Goiko Grill"
+        case .tagliatella: return "Tagliatella"
+        case .popeyes: return "Popeyes"
+        case .fiveGuys: return "Five Guys"
+        case .rodilla: return "Rodilla"
         }
     }
 
@@ -275,6 +325,21 @@ extension BrandLogoCatalog.Brand {
         case .vivaGym: return 0x00A859
         case .glovo: return 0xFFC700
         case .uberOne: return 0x0B0B0B
+        case .mcdonalds: return 0xDA291C
+        case .burgerKing: return 0xF5EBDC
+        case .fosterHollywood: return 0x0F2C59
+        case .kfc: return 0xE4002B
+        case .telepizza: return 0xE30613
+        case .dominosPizza: return 0x006491
+        case .starbucks: return 0x00704A
+        case .tacoBell: return 0x702082
+        case .vips: return 0xD71920
+        case .cientoMontaditos: return 0x8B1E24
+        case .goikoGrill: return 0x111827
+        case .tagliatella: return 0x7C1D24
+        case .popeyes: return 0xFF6B00
+        case .fiveGuys: return 0xD52B1E
+        case .rodilla: return 0x006847
         }
     }
 }

@@ -138,6 +138,21 @@ private enum BrandLogoRenderer {
         case .vivaGym: drawVivaGym(&context)
         case .glovo: drawGlovo(&context)
         case .uberOne: drawUberOne(&context)
+        case .mcdonalds: drawMcDonalds(&context)
+        case .burgerKing: drawBurgerKing(&context)
+        case .fosterHollywood: drawFostersHollywood(&context)
+        case .kfc: drawKFC(&context)
+        case .telepizza: drawTelepizza(&context)
+        case .dominosPizza: drawDominoes(&context)
+        case .starbucks: drawStarbucks(&context)
+        case .tacoBell: drawTacoBell(&context)
+        case .vips: drawVIPS(&context)
+        case .cientoMontaditos: drawCientoMontaditos(&context)
+        case .goikoGrill: drawGoikoGrill(&context)
+        case .tagliatella: drawTagliatella(&context)
+        case .popeyes: drawPopeyes(&context)
+        case .fiveGuys: drawFiveGuys(&context)
+        case .rodilla: drawRodilla(&context)
         }
     }
 
@@ -640,6 +655,206 @@ private enum BrandLogoRenderer {
         fillBackground(&context, 0x141414, 0x000000)
         drawTextFitted("Uber", in: &context, center: CGPoint(x: 50, y: 40), width: 64, font: boldRounded, color: white)
         drawTextFitted("One", in: &context, center: CGPoint(x: 50, y: 67), width: 42, font: heavyRounded, color: Color(hex: 0x06C167))
+    }
+
+    // MARK: - Marcas de restaurantes y cafeterías (España)
+
+    private static func drawMcDonalds(_ context: inout GraphicsContext) {
+        // Fondos rojo y dorado de McDonald's
+        fillBackground(&context, 0xDA291C, 0xFFC72C)
+
+        // Arcos dorados simples: dos rectángulos superiores
+        var topArcLeft = Path(CGRect(x: 23, y: 22, width: 25, height: 12))
+        var topArcRight = Path(CGRect(x: 52, y: 22, width: 25, height: 12))
+        context.fill(topArcLeft, with: .color(Color.white.opacity(0.9)))
+        context.fill(topArcRight, with: .color(Color.white.opacity(0.9)))
+
+        // Arco inferior más grueso
+        var bottomArc = Path()
+        bottomArc.move(to: CGPoint(x: 23, y: 72))
+        bottomArc.addLine(to: CGPoint(x: 77, y: 72))
+        bottomArc.addLine(to: CGPoint(x: 77, y: 84))
+        bottomArc.addLine(to: CGPoint(x: 23, y: 84))
+        bottomArc.closeSubpath()
+        context.fill(bottomArc, with: .color(Color.white.opacity(0.9)))
+
+        // Texto "McDonald's" o monograma
+        drawTextFitted("McDonald's", in: &context, center: CGPoint(x: 50, y: 50), width: 80, font: heavyRounded, color: Color(hex: 0x1A1A1A))
+    }
+
+    private static func drawBurgerKing(_ context: inout GraphicsContext) {
+        // Fondos crema/naranja de Burger King
+        fillBackground(&context, 0xF5EBDC, 0xFF8732)
+
+        // Monograma "BK" estilizado
+        var bkPath = Path()
+        bkPath.move(to: CGPoint(x: 25, y: 50))
+        bkPath.addLine(to: CGPoint(x: 25, y: 35))
+        bkPath.addLine(to: CGPoint(x: 40, y: 35))
+        bkPath.addLine(to: CGPoint(x: 40, y: 50))
+        bkPath.move(to: CGPoint(x: 60, y: 50))
+        bkPath.addLine(to: CGPoint(x: 60, y: 35))
+        bkPath.addLine(to: CGPoint(x: 75, y: 35))
+        bkPath.addLine(to: CGPoint(x: 75, y: 50))
+        context.fill(bkPath, with: .color(Color(hex: 0xD62300)))
+
+        // Texto "Burger King" o complemento
+        drawTextFitted("BK", in: &context, center: CGPoint(x: 50, y: 72), width: 60, font: heavyRounded, color: Color(hex: 0xD62300))
+    }
+
+    private static func drawFostersHollywood(_ context: inout GraphicsContext) {
+        // Fondos azul marino y rojo de Foster's Hollywood
+        fillBackground(&context, 0x0F2C59, 0xC8102E)
+
+        // Monograma "FH"
+        var fhPath = Path()
+        fhPath.move(to: CGPoint(x: 30, y: 50))
+        fhPath.addLine(to: CGPoint(x: 70, y: 50))
+        fhPath.move(to: CGPoint(x: 50, y: 35))
+        fhPath.addLine(to: CGPoint(x: 50, y: 65))
+        context.fill(Path(ellipseIn: CGRect(x: 48, y: 48, width: 4, height: 4)), with: .color(Color.white))
+        context.fill(Path(ellipseIn: CGRect(x: 52, y: 48, width: 4, height: 4)), with: .color(Color.white))
+        drawTextFitted("FH", in: &context, center: CGPoint(x: 50, y: 50), width: 40, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawKFC(_ context: inout GraphicsContext) {
+        // Fondos rojo y blanco de KFC
+        fillBackground(&context, 0xE4002B, 0xFFFFFF)
+
+        // Monograma "KFC" con franjas verticales
+        var stripeLeft = Path(CGRect(x: 10, y: 20, width: 8, height: 60))
+        var stripeRight = Path(CGRect(x: 82, y: 20, width: 8, height: 60))
+        let stripeCenter = Path(CGRect(x: 46, y: 20, width: 8, height: 60))
+        context.fill(stripeLeft, with: .color(Color.white))
+        context.fill(stripeRight, with: .color(Color.white))
+        context.fill(stripeCenter, with: .color(Color.white))
+
+        // Monograma "KFC"
+        drawTextFitted("KFC", in: &context, center: CGPoint(x: 50, y: 50), width: 70, font: heavyRounded, color: Color(hex: 0xE4002B))
+    }
+
+    private static func drawTelepizza(_ context: inout GraphicsContext) {
+        // Fondos rojo de Telepizza
+        fillBackground(&context, 0xE30613, 0xE30613)
+
+        // Monograma "TP"
+        drawTextFitted("TP", in: &context, center: CGPoint(x: 50, y: 50), width: 40, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawDominoes(_ context: inout GraphicsContext) {
+        // Colores azul y rojo de Domino's Pizza (estilo ficha dominó)
+        fillBackground(&context, 0x006491, 0xE31837)
+
+        // Patrón de ficha dominó: líneas que simularan los puntos
+        // Borde superior grueso
+        var topBorder = Path()
+        topBorder.move(to: CGPoint(x: 0, y: 0))
+        topBorder.addLine(to: CGPoint(x: 100, y: 0))
+        context.fill(topBorder, with: .color(Color.red))
+
+        // Monograma o texto
+        drawTextFitted("Domino's", in: &context, center: CGPoint(x: 50, y: 55), width: 80, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawStarbucks(_ context: inout GraphicsContext) {
+        // Verde y blanco de Starbucks
+        fillBackground(&context, 0x00704A, 0xFFFFFF)
+
+        // Estrella/círculo de Starbucks mediante capas concéntricas
+        let circle1 = Path(ellipseIn: CGRect(x: 25, y: 25, width: 50, height: 50))
+        let circle2 = Path(ellipseIn: CGRect(x: 15, y: 15, width: 70, height: 70))
+        context.fill(circle1, with: .color(Color.white))
+        context.fill(circle2, with: .color(Color.white.opacity(0)))
+
+        // Estrella de 5 puntas
+        var star = Path()
+        star.move(to: CGPoint(x: 50, y: 15))
+        star.addLine(to: CGPoint(x: 63, y: 32))
+        star.addLine(to: CGPoint(x: 79, y: 38))
+        star.addLine(to: CGPoint(x: 68, y: 56))
+        star.addLine(to: CGPoint(x: 50, y: 44))
+        star.addLine(to: CGPoint(x: 32, y: 56))
+        star.addLine(to: CGPoint(x: 41, y: 38))
+        star.addLine(to: CGPoint(x: 32, y: 32))
+        star.closeSubpath()
+        context.fill(star, with: .color(Color(hex: 0x00704A)))
+    }
+
+    private static func drawTacoBell(_ context: inout GraphicsContext) {
+        // Morado y blanco de Taco Bell
+        fillBackground(&context, 0x702082, 0xE0D6F0)
+
+        // Campana estilizada (simbolo simplificado de Taco Bell)
+        var bell = Path()
+        bell.move(to: CGPoint(x: 50, y: 80))
+        bell.addLine(to: CGPoint(x: 50, y: 20))
+        bell.addLine(to: CGPoint(x: 65, y: 35))
+        bell.addLine(to: CGPoint(x: 85, y: 20))
+        bell.addLine(to: CGPoint(x: 85, y: 10))
+        bell.addLine(to: CGPoint(x: 50, y: 45))
+        bell.addLine(to: CGPoint(x: 15, y: 10))
+        bell.addLine(to: CGPoint(x: -5, y: 20))
+        bell.addLine(to: CGPoint(x: 50, y: 80))
+        context.fill(bell, with: .color(Color.white.opacity(0.8)))
+
+        // Texto "Taco Bell"
+        drawTextFitted("Taco Bell", in: &context, center: CGPoint(x: 50, y: 60), width: 90, font: heavyRounded, color: Color(hex: 0x702082))
+    }
+
+    private static func drawVIPS(_ context: inout GraphicsContext) {
+        // Rojo de VIPS
+        fillBackground(&context, 0xD71920, 0xA0141A)
+
+        // Monograma "VIPS"
+        drawTextFitted("VIPS", in: &context, center: CGPoint(x: 50, y: 50), width: 70, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawCientoMontaditos(_ context: inout GraphicsContext) {
+        // Rojo/granate de 100 Montaditos
+        fillBackground(&context, 0x8B1E24, 0x5A0E16)
+
+        // Monograma "100M"
+        drawTextFitted("100M", in: &context, center: CGPoint(x: 50, y: 50), width: 50, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawGoikoGrill(_ context: inout GraphicsContext) {
+        // Negro con blanco/rojo de Goiko Grill
+        fillBackground(&context, 0x111827, 0x111827)
+
+        // Texto "GOIKO" en rojo blanco
+        drawTextFitted("GOIKO", in: &context, center: CGPoint(x: 50, y: 50), width: 80, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawTagliatella(_ context: inout GraphicsContext) {
+        // Burdeos de Tagliatella
+        fillBackground(&context, 0x7C1D24, 0x4A121D)
+
+        // Monograma "LT"
+        drawTextFitted("LT", in: &context, center: CGPoint(x: 50, y: 50), width: 40, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawPopeyes(_ context: inout GraphicsContext) {
+        // Naranja de Popeyes
+        fillBackground(&context, 0xFF6B00, 0xFF6B00)
+
+        // Monograma "P"
+        drawTextFitted("P", in: &context, center: CGPoint(x: 50, y: 50), width: 40, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawFiveGuys(_ context: inout GraphicsContext) {
+        // Rojo de Five Guys
+        fillBackground(&context, 0xD52B1E, 0xFFFFFF)
+
+        // Monograma "5G"
+        drawTextFitted("5G", in: &context, center: CGPoint(x: 50, y: 50), width: 40, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawRodilla(_ context: inout GraphicsContext) {
+        // Verde de Rodilla
+        fillBackground(&context, 0x006847, 0x006847)
+
+        // Monograma "R"
+        drawTextFitted("R", in: &context, center: CGPoint(x: 50, y: 50), width: 40, font: heavyRounded, color: Color.white)
     }
 
     // MARK: - Utilidades de dibujo
