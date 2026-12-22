@@ -23,9 +23,13 @@
 ## Capturas de pantalla
 
 <p align="center">
-  <img src="docs/assets/screenshot-inicio-claro.png" width="210" alt="Tesorería Inicio Modo Claro" />
-  &nbsp;&nbsp;
-  <img src="docs/assets/screenshot-inicio-oscuro.png" width="210" alt="Tesorería Inicio Modo Oscuro" />
+  <img src="docs/assets/screenshot-inicio.png" width="190" alt="Tesorería Inicio y liquidez total" />
+  &nbsp;
+  <img src="docs/assets/screenshot-movimientos.png" width="190" alt="Movimientos unificados y logos" />
+  &nbsp;
+  <img src="docs/assets/screenshot-compromisos.png" width="190" alt="Suscripciones, recibos y presupuestos" />
+  &nbsp;
+  <img src="docs/assets/screenshot-prestamos.png" width="190" alt="Préstamos y cuotas vinculadas" />
 </p>
 
 ---

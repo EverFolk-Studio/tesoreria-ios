@@ -14,7 +14,20 @@ struct RootView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
 
-    @State private var selectedTab: AppTab = .home
+    @State private var selectedTab: AppTab = {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        if let idx = args.firstIndex(of: "-tab"), idx + 1 < args.count {
+            switch args[idx + 1] {
+            case "movements": return .movements
+            case "commitments": return .commitments
+            case "loans": return .loans
+            default: return .home
+            }
+        }
+        #endif
+        return .home
+    }()
     @State private var isShowingSettings = false
     @State private var didBootstrap = false
 
