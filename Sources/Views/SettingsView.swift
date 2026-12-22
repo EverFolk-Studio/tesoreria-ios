@@ -232,56 +232,59 @@ struct SettingsView: View {
     }
 
     private func bankRow(_ connection: BankConnection) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .top, spacing: 12) {
-                BankLogoView(bankName: connection.aspspName, size: 40)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(connection.aspspName)
-                        .font(.subheadline.weight(.semibold))
-                    Text(bankSubtitle(connection))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 8)
-                ConsentBadge(status: connection.consentStatus)
+        HStack(alignment: .center, spacing: 10) {
+            BankLogoView(bankName: connection.aspspName, size: 34)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(connection.aspspName)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                Text(bankSubtitle(connection))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
 
-            HStack(spacing: 8) {
-                if connection.consentStatus.needsAttention && !connection.isDemo {
+            Spacer(minLength: 6)
+
+            ConsentBadge(status: connection.consentStatus)
+
+            Menu {
+                if !connection.isDemo {
                     Button {
                         wizardInitialSearch = connection.aspspName
                         isShowingWizard = true
                     } label: {
                         Label("Reautorizar", systemImage: "arrow.triangle.2.circlepath")
-                            .font(.caption.weight(.semibold))
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.small)
                 }
                 Button(role: .destructive) {
                     pendingDisconnect = connection
                 } label: {
                     Label(connection.isDemo ? "Quitar demo" : "Desconectar", systemImage: "xmark.circle")
-                        .font(.caption.weight(.semibold))
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-                Spacer(minLength: 0)
+            } label: {
+                Image(systemName: "ellipsis.circle")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Opciones de \(connection.aspspName)")
+        }
+        .padding(.vertical, 2)
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            Button(role: .destructive) {
+                pendingDisconnect = connection
+            } label: {
+                Label(connection.isDemo ? "Quitar" : "Desconectar", systemImage: "trash")
             }
         }
-        .padding(.vertical, 4)
     }
 
     private func bankSubtitle(_ connection: BankConnection) -> String {
-        var parts: [String] = []
-        parts.append(connection.isDemo ? "Modo demo" : "Enable Banking · AISP")
         let accountCount = connection.accounts.count
-        parts.append("\(accountCount) \(accountCount == 1 ? "cuenta" : "cuentas")")
-        if !connection.isDemo {
-            parts.append("Autorizado \(HuchaFormat.dayMonthYear(connection.authorizedAt))")
-        }
-        parts.append("Sync: \(HuchaFormat.syncLabel(connection.lastSyncedAt))")
-        return parts.joined(separator: " · ")
+        let prefix = connection.isDemo ? "Demo" : "\(accountCount) \(accountCount == 1 ? "cuenta" : "cuentas")"
+        return "\(prefix) · \(HuchaFormat.syncLabel(connection.lastSyncedAt))"
     }
 
     // MARK: - Modo Demo
