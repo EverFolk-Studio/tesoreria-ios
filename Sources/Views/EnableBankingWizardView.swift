@@ -44,9 +44,14 @@ struct EnableBankingWizardView: View {
                     Section {
                         HStack(spacing: 10) {
                             ProgressView()
-                            Text("Conectando con \(viewModel.connectingASPSPName ?? "el banco")… Autoriza el acceso en la ventana segura del banco y vuelve a Tesorería.")
+                            Text("Conectando con \(viewModel.connectingASPSPName ?? "el banco")… Autoriza el acceso y vuelve a Tesorería.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
+                            Spacer()
+                            Button("Cancelar") {
+                                appState.authSessionManager.cancelPendingAuthorization()
+                            }
+                            .font(.caption.weight(.semibold))
                         }
                     }
                 }
@@ -175,6 +180,7 @@ struct EnableBankingWizardView: View {
                 Text("90 días").tag(90)
                 Text("180 días").tag(180)
             }
+            Toggle("Abrir login en Safari externo", isOn: $viewModel.useExternalSafariForAuth)
             .pickerStyle(.segmented)
         } header: {
             Text("2 · Consentimiento PSD2")

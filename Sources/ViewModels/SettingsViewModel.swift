@@ -22,6 +22,7 @@ final class SettingsViewModel {
     var isConnecting = false
     var connectingASPSPName: String?
     var consentDays = 90
+    var useExternalSafariForAuth = false
 
     // MARK: - Mensajes
 
@@ -239,7 +240,12 @@ final class SettingsViewModel {
             )
             guard let authURL = URL(string: auth.url) else { throw EnableBankingError.invalidURL }
 
-            let callbackURL = try await appState.authSessionManager.authorize(url: authURL)
+            let callbackURL: URL
+            if useExternalSafariForAuth {
+                callbackURL = try await appState.authSessionManager.authorizeInExternalSafari(url: authURL)
+            } else {
+                callbackURL = try await appState.authSessionManager.authorize(url: authURL)
+            }
             let callback = try BankAuthSessionManager.parseCallback(from: callbackURL)
             try appState.authSessionManager.validateState(callback, expectedState: state)
             _ = appState.callbackRouter.consume()

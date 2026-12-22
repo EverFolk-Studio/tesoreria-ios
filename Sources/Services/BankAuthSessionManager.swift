@@ -108,6 +108,32 @@ final class BankAuthSessionManager: NSObject, ASWebAuthenticationPresentationCon
         }
     }
 
+    func cancelPendingAuthorization() {
+        resumePending(with: .failure(BankAuthError.cancelled))
+    }
+
+    /// Abre la autorización directamente en Safari externo (útil para bancos como Trade Republic
+    /// cuyo Universal Link falla dentro de `ASWebAuthenticationSession`) y espera al callback `onOpenURL`.
+    func authorizeInExternalSafari(url: URL) async throws -> URL {
+        isAuthenticating = true
+        errorMessage = nil
+        lastCallbackURL = nil
+        defer {
+            isAuthenticating = false
+            pendingContinuation = nil
+        }
+
+        return try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<URL, Error>) in
+            pendingContinuation = continuation
+            Task { @MainActor [weak self] in
+                let opened = await UIApplication.shared.open(url)
+                if !opened {
+                    self?.resumePending(with: .failure(BankAuthError.sessionStartFailed))
+                }
+            }
+        }
+    }
+
     /// Manejo de `onOpenURL`: valida `tesoreria://callback`, reanuda la sesión pendiente si existe y extrae el `code`.
     @discardableResult
     func handleIncomingURL(_ url: URL) -> AuthCallback? {
