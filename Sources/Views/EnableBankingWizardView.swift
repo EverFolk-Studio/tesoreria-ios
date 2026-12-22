@@ -70,6 +70,19 @@ struct EnableBankingWizardView: View {
             ) { result in
                 handlePEMImport(result)
             }
+            .alert(
+                "Error al conectar con el banco",
+                isPresented: Binding(
+                    get: { viewModel.errorMessage != nil },
+                    set: { if !$0 { viewModel.errorMessage = nil } }
+                )
+            ) {
+                Button("Entendido", role: .cancel) {
+                    viewModel.errorMessage = nil
+                }
+            } message: {
+                Text(viewModel.errorMessage ?? "")
+            }
             .task {
                 if !initialSearch.isEmpty {
                     viewModel.aspspSearchText = initialSearch
