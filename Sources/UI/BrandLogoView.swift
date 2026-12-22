@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Logo vectorial 100 % offline de marcas populares de suscripciones y servicios.
 /// Dibuja con `Canvas`/`Path`/tipografía propia sobre una baldosa de app; si el comercio
@@ -35,10 +36,18 @@ struct BrandLogoView: View {
     var body: some View {
         Group {
             if let brand {
-                Canvas { context, canvasSize in
-                    let scale = min(canvasSize.width, canvasSize.height) / BrandLogoRenderer.canvas
-                    context.scaleBy(x: scale, y: scale)
-                    BrandLogoRenderer.draw(brand, in: &context)
+                Group {
+                    if let uiImage = UIImage(named: "brand_\(brand.rawValue)") {
+                        Image(uiImage: uiImage)
+                            .resizable()
+                            .scaledToFill()
+                    } else {
+                        Canvas { context, canvasSize in
+                            let scale = min(canvasSize.width, canvasSize.height) / BrandLogoRenderer.canvas
+                            context.scaleBy(x: scale, y: scale)
+                            BrandLogoRenderer.draw(brand, in: &context)
+                        }
+                    }
                 }
                 .frame(width: size, height: size)
                 .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))

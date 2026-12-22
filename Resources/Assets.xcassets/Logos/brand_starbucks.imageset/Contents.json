@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "brand_starbucks.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

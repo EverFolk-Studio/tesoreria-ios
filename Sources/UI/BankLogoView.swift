@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Logo vectorial 100 % offline de bancos españoles. Dibuja con `Canvas`/`Path`/tipografía
 /// sobre una baldosa; si la entidad no está en `BankLogoCatalog` (p. ej. otro banco regional
@@ -37,10 +38,18 @@ struct BankLogoView: View {
     var body: some View {
         Group {
             if let bank {
-                Canvas { context, canvasSize in
-                    let scale = min(canvasSize.width, canvasSize.height) / BankLogoRenderer.canvas
-                    context.scaleBy(x: scale, y: scale)
-                    BankLogoRenderer.draw(bank, in: &context)
+                Group {
+                    if let uiImage = UIImage(named: "bank_\(bank.rawValue)") {
+                        Image(uiImage: uiImage)
+                            .resizable()
+                            .scaledToFill()
+                    } else {
+                        Canvas { context, canvasSize in
+                            let scale = min(canvasSize.width, canvasSize.height) / BankLogoRenderer.canvas
+                            context.scaleBy(x: scale, y: scale)
+                            BankLogoRenderer.draw(bank, in: &context)
+                        }
+                    }
                 }
                 .frame(width: size, height: size)
                 .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))

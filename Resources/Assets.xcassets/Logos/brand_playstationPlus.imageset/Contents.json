@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "brand_playstationPlus.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
