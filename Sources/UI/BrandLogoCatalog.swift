@@ -50,6 +50,21 @@ enum BrandLogoCatalog: Sendable {
         case naturgy
         case repsol
 
+        // Supermercados España
+        case mercadona
+        case carrefour
+        case lidl
+        case aldi
+        case dia
+        case alcampo
+        case hipercorte
+        case elcorteingles
+        case eroski
+        case consum
+        case ahorramas
+        case bonpreu
+        case bmSupermercados
+
         // Otros
         case basicFit
         case vivaGym
@@ -165,6 +180,22 @@ enum BrandLogoCatalog: Sendable {
         Entry(brand: .naturgy, keywords: ["naturgy", "gas natural"]),
         Entry(brand: .repsol, keywords: ["repsol", "repsol butano", "repsol luz", "repsol electricidad"]),
 
+        // Supermercados España
+        Entry(brand: .mercadona, keywords: ["mercadona", "mercadona madrid"]),
+        Entry(brand: .carrefour, keywords: ["carrefour", "carrefour express", "carrefour espana"]),
+        Entry(brand: .lidl, keywords: ["lidl", "lidl supermercados"]),
+        Entry(brand: .aldi, keywords: ["aldi", "aldi spain"]),
+        // "dia" requiere exactKeywords para evitar choques con fechas; normalizedMerchant lo limpia pero usamos exact match seguro
+        Entry(brand: .dia, keywords: ["dia", "supermercados dia", "la plaza de dia"], exactKeywords: ["dia"]),
+        Entry(brand: .alcampo, keywords: ["alcampo", "auchan"]),
+        Entry(brand: .hipercorte, keywords: ["hipercorte", "hipercor", "supercor"]),
+        Entry(brand: .elcorteingles, keywords: ["el corte ingles", "elcorteingles"]),
+        Entry(brand: .eroski, keywords: ["eroski", "caprabo"]),
+        Entry(brand: .consum, keywords: ["consum", "charter"]),
+        Entry(brand: .ahorramas, keywords: ["ahorramas"]),
+        Entry(brand: .bonpreu, keywords: ["bonpreu", "bon preu", "esclat"]),
+        Entry(brand: .bmSupermercados, keywords: ["bm", "bm supermercados", "supermercados bm"]),
+
         // Otros
         Entry(brand: .basicFit, keywords: ["basic fit", "basicfit"]),
         Entry(brand: .vivaGym, keywords: ["vivagym", "viva gym"]),
@@ -187,7 +218,6 @@ enum BrandLogoCatalog: Sendable {
         Entry(brand: .popeyes, keywords: ["popeyes"]),
         Entry(brand: .fiveGuys, keywords: ["five guys", "fiveguys"]),
         Entry(brand: .rodilla, keywords: ["rodilla"])
-
     ]
 
     // MARK: - Reconocimiento
@@ -264,6 +294,19 @@ extension BrandLogoCatalog.Brand {
         case .vivaGym: return "VivaGym"
         case .glovo: return "Glovo"
         case .uberOne: return "Uber One"
+        case .mercadona: return "Mercadona"
+        case .carrefour: return "Carrefour"
+        case .lidl: return "Lidl"
+        case .aldi: return "Aldi"
+        case .dia: return "Dia"
+        case .alcampo: return "Alcampo"
+        case .hipercorte: return "Hipercorte"
+        case .elcorteingles: return "El Corte Inglés"
+        case .eroski: return "Eroski"
+        case .consum: return "Consum"
+        case .ahorramas: return "Ahorramas"
+        case .bonpreu: return "Bonpreu"
+        case .bmSupermercados: return "BM Supermercados"
         case .mcdonalds: return "McDonald's"
         case .burgerKing: return "Burger King"
         case .fosterHollywood: return "Foster's Hollywood"
@@ -325,6 +368,19 @@ extension BrandLogoCatalog.Brand {
         case .vivaGym: return 0x00A859
         case .glovo: return 0xFFC700
         case .uberOne: return 0x0B0B0B
+        case .mercadona: return 0x007A33
+        case .carrefour: return 0x004E9A
+        case .lidl: return 0x0050AA
+        case .aldi: return 0x001E62
+        case .dia: return 0xD71920
+        case .alcampo: return 0xE2001A
+        case .hipercorte: return 0x006838
+        case .elcorteingles: return 0x006838
+        case .eroski: return 0xE30613
+        case .consum: return 0xF26522
+        case .ahorramas: return 0x007A33
+        case .bonpreu: return 0xEC6608
+        case .bmSupermercados: return 0x00843D
         case .mcdonalds: return 0xDA291C
         case .burgerKing: return 0xF5EBDC
         case .fosterHollywood: return 0x0F2C59

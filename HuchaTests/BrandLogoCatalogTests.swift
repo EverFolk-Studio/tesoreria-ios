@@ -155,7 +155,6 @@ struct BrandLogoCatalogTests {
     @Test("No reconoce comercios genéricos ni variantes ambiguas")
     func rejectsUnknownAndAmbiguous() {
         let unknown = [
-            "Mercadona",
             "Canal de Isabel II",
             "Restaurante El Puerto",
             "CaixaBank",
@@ -171,9 +170,63 @@ struct BrandLogoCatalogTests {
         }
     }
 
+    @Test("Reconoce variantes reales de supermercados en España")
+    func recognizesSupermarketVariants() {
+        let cases: [(String, BrandLogoCatalog.Brand)] = [
+            // Mercadona
+            ("MERCADONA MADRID", .mercadona),
+            ("Mercadona", .mercadona),
+            ("MERCADONA", .mercadona),
+            // Carrefour
+            ("CARREFOUR EXPRESS", .carrefour),
+            ("Carrefour", .carrefour),
+            ("CARREFOUR", .carrefour),
+            // Lidl
+            ("LIDL SUPERMERCADOS", .lidl),
+            ("Lidl", .lidl),
+            ("LIDL", .lidl),
+            // Aldi
+            ("ALDI SPAIN", .aldi),
+            ("Aldi", .aldi),
+            ("ALDI", .aldi),
+            // Dia
+            ("SUPERMERCADOS DIA", .dia),
+            ("Dia", .dia),
+            ("dia", .dia),
+            // Alcampo
+            ("ALCAMPO", .alcampo),
+            ("Alcampo", .alcampo),
+            // Hipercorte / El Corte Inglés
+            ("HIPERCOR", .hipercorte),
+            ("El Corte Inglés", .elcorteingles),
+            ("el corte ingles", .elcorteingles),
+            ("SUPERCOR", .hipercorte),
+            // Eroski
+            ("EROSKI", .eroski),
+            ("Eroski", .eroski),
+            // Consum
+            ("CONSUM", .consum),
+            ("Consum", .consum),
+            // Ahorramas
+            ("AHORRAMAS", .ahorramas),
+            ("Ahorramas", .ahorramas),
+            // Bonpreu / Esclat
+            ("BONPREU", .bonpreu),
+            ("Bonpreu", .bonpreu),
+            ("Bon Preu", .bonpreu),
+            ("ESCLAT", .bonpreu),
+            // BM Supermercados
+            ("BM SUPERMERCADOS", .bmSupermercados),
+            ("BM", .bmSupermercados),
+        ]
+        for (input, expected) in cases {
+            #expect(BrandLogoCatalog.brand(for: input) == expected, "Falló el reconocimiento de «\(input)»")
+        }
+    }
+
     @Test("Cada marca se reconoce por su propio nombre comercial")
     func selfRecognition() {
-        #expect(BrandLogoCatalog.Brand.allCases.count == 55)
+        #expect(BrandLogoCatalog.Brand.allCases.count == 68)
         for brand in BrandLogoCatalog.Brand.allCases {
             #expect(!brand.displayName.isEmpty)
             #expect(BrandLogoCatalog.brand(for: brand.displayName) == brand, "El nombre «\(brand.displayName)» debería resolver a \(brand)")
@@ -206,11 +259,19 @@ struct BrandLogoCatalogTests {
         )
         #expect(BrandLogoCatalog.brand(for: utility) == .iberdrola)
 
-        let unknown = Transaction(
+        let mercadona = Transaction(
             bookingDate: .now,
             amount: TestCalendar.decimal("-58.40"),
             remittance: "Compra semanal Mercadona",
             merchantName: "Mercadona"
+        )
+        #expect(BrandLogoCatalog.brand(for: mercadona) == .mercadona)
+
+        let unknown = Transaction(
+            bookingDate: .now,
+            amount: TestCalendar.decimal("-4.80"),
+            remittance: "Panadería San Juan",
+            merchantName: "Panadería San Juan"
         )
         #expect(BrandLogoCatalog.brand(for: unknown) == nil)
     }

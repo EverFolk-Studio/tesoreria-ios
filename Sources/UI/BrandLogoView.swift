@@ -153,6 +153,19 @@ private enum BrandLogoRenderer {
         case .popeyes: drawPopeyes(&context)
         case .fiveGuys: drawFiveGuys(&context)
         case .rodilla: drawRodilla(&context)
+        case .mercadona: drawMercadona(&context)
+        case .carrefour: drawCarrefour(&context)
+        case .lidl: drawLidl(&context)
+        case .aldi: drawAldi(&context)
+        case .dia: drawDia(&context)
+        case .alcampo: drawAlcampo(&context)
+        case .hipercorte: drawHipercorte(&context)
+        case .elcorteingles: drawElCorteIngles(&context)
+        case .eroski: drawEroski(&context)
+        case .consum: drawConsum(&context)
+        case .ahorramas: drawAhorramas(&context)
+        case .bonpreu: drawBonpreu(&context)
+        case .bmSupermercados: drawBmSupermercados(&context)
         }
     }
 
@@ -657,6 +670,227 @@ private enum BrandLogoRenderer {
         drawTextFitted("One", in: &context, center: CGPoint(x: 50, y: 67), width: 42, font: heavyRounded, color: Color(hex: 0x06C167))
     }
 
+    // MARK: - Supermercados España
+
+    private static func drawMercadona(_ context: inout GraphicsContext) {
+        // Verde #007A33 con acento naranja #F97316 / blanco M
+        fillBackground(&context, 0x007A33, 0x005A23)
+        drawTextFitted("M", in: &context, center: CGPoint(x: 50, y: 50), width: 40, font: heavyRounded, color: Color.white)
+        // Acento naranja simple: barra inferior
+        var accent = Path()
+        accent.move(to: CGPoint(x: 20, y: 70))
+        accent.addLine(to: CGPoint(x: 80, y: 70))
+        context.fill(accent, with: .color(Color(hex: 0xF97316)))
+    }
+
+    private static func drawCarrefour(_ context: inout GraphicsContext) {
+        // Rombo bicolor azul #004E9A y rojo #E4002B sobre blanco/azul
+        fillBackground(&context, 0x004E9A, 0xFFFFFF)
+        // Rombo rojo
+        var redDiamond = Path()
+        redDiamond.move(to: CGPoint(x: 50, y: 10))
+        redDiamond.addLine(to: CGPoint(x: 90, y: 50))
+        redDiamond.addLine(to: CGPoint(x: 50, y: 90))
+        redDiamond.addLine(to: CGPoint(x: 10, y: 50))
+        redDiamond.closeSubpath()
+        context.fill(redDiamond, with: .color(Color(hex: 0xE4002B)))
+        // Rombo azul detrás
+        var blueDiamond = Path()
+        blueDiamond.move(to: CGPoint(x: 50, y: 20))
+        blueDiamond.addLine(to: CGPoint(x: 80, y: 50))
+        blueDiamond.addLine(to: CGPoint(x: 50, y: 80))
+        blueDiamond.addLine(to: CGPoint(x: 20, y: 50))
+        blueDiamond.closeSubpath()
+        context.fill(blueDiamond, with: .color(Color(hex: 0x004E9A)))
+        // Superposición: solo rojo visible en la parte inferior, azul en superior
+        // Efecto: dibujar rojo primero, luego azul con alpha en zonas
+        var overlap = Path()
+        overlap.move(to: CGPoint(x: 50, y: 10))
+        overlap.addLine(to: CGPoint(x: 90, y: 50))
+        overlap.addLine(to: CGPoint(x: 50, y: 90))
+        overlap.addLine(to: CGPoint(x: 10, y: 50))
+        overlap.closeSubpath()
+        context.fill(overlap, with: .color(Color(hex: 0xE4002B).opacity(0.8)))
+    }
+
+    private static func drawLidl(_ context: inout GraphicsContext) {
+        // Azul #0050AA con círculo amarillo #FFF000 y aro rojo #E60A14
+        fillBackground(&context, 0x0050AA, 0x0050AA)
+        // Círculo amarillo
+        let yellowCircle = Path(ellipseIn: CGRect(x: 25, y: 25, width: 50, height: 50))
+        context.fill(yellowCircle, with: .color(Color(hex: 0xFFF000)))
+        // Aro rojo delgado
+        context.stroke(Path(ellipseIn: CGRect(x: 25, y: 25, width: 50, height: 50)), with: .color(Color(hex: 0xE60A14)), style: StrokeStyle(lineWidth: 3, lineCap: .round))
+        drawTextFitted("L", in: &context, center: CGPoint(x: 50, y: 75), width: 40, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawAldi(_ context: inout GraphicsContext) {
+        // Azul marino #001E62 con franjas azul cielo #00B2E3 y naranja #FF6600
+        fillBackground(&context, 0x001E62, 0x001E62)
+        // Franja superior azul cielo
+        var topStripe = Path()
+        topStripe.move(to: CGPoint(x: 0, y: 25))
+        topStripe.addLine(to: CGPoint(x: 100, y: 25))
+        context.fill(topStripe, with: .color(Color(hex: 0x00B2E3)))
+        // Franja inferior naranja
+        var bottomStripe = Path()
+        bottomStripe.move(to: CGPoint(x: 0, y: 75))
+        bottomStripe.addLine(to: CGPoint(x: 100, y: 75))
+        context.fill(bottomStripe, with: .color(Color(hex: 0xFF6600)))
+        drawTextFitted("A", in: &context, center: CGPoint(x: 50, y: 50), width: 40, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawDia(_ context: inout GraphicsContext) {
+        // Rojo #D71920 con símbolo blanco
+        fillBackground(&context, 0xD71920, 0xC00000)
+        // Texto "Dia" en blanco grande
+        drawTextFitted("DIA", in: &context, center: CGPoint(x: 50, y: 55), width: 80, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawAlcampo(_ context: inout GraphicsContext) {
+        // Rojo #E2001A + verde #009A44 con A estilizada
+        fillBackground(&context, 0xE2001A, 0x009A44)
+        // A estilizada: combinación de líneas
+        var aPath = Path()
+        aPath.move(to: CGPoint(x: 30, y: 50))
+        aPath.addLine(to: CGPoint(x: 30, y: 30))
+        aPath.addLine(to: CGPoint(x: 45, y: 30))
+        aPath.addLine(to: CGPoint(x: 45, y: 42))
+        aPath.addLine(to: CGPoint(x: 30, y: 42))
+        aPath.addLine(to: CGPoint(x: 30, y: 50))
+        aPath.move(to: CGPoint(x: 50, y: 50))
+        aPath.addLine(to: CGPoint(x: 50, y: 30))
+        aPath.addLine(to: CGPoint(x: 65, y: 30))
+        aPath.addLine(to: CGPoint(x: 65, y: 42))
+        aPath.addLine(to: CGPoint(x: 50, y: 42))
+        aPath.addLine(to: CGPoint(x: 50, y: 50))
+        aPath.move(to: CGPoint(x: 70, y: 50))
+        aPath.addLine(to: CGPoint(x: 70, y: 30))
+        aPath.addLine(to: CGPoint(x: 85, y: 30))
+        aPath.addLine(to: CGPoint(x: 85, y: 42))
+        aPath.addLine(to: CGPoint(x: 70, y: 42))
+        aPath.addLine(to: CGPoint(x: 70, y: 50))
+        context.fill(aPath, with: .color(Color.white))
+        drawTextFitted("A", in: &context, center: CGPoint(x: 50, y: 70), width: 40, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawHipercorte(_ context: inout GraphicsContext) {
+        // Verde #006838 con triángulo/hoja blanca
+        fillBackground(&context, 0x006838, 0x005828)
+        // Triángulo/hoja blanca arriba
+        var leaf = Path()
+        leaf.move(to: CGPoint(x: 50, y: 10))
+        leaf.addLine(to: CGPoint(x: 5, y: 50))
+        leaf.addLine(to: CGPoint(x: 95, y: 50))
+        leaf.closeSubpath()
+        context.fill(leaf, with: .color(Color.white))
+        drawTextFitted("Hipercorte", in: &context, center: CGPoint(x: 50, y: 50), width: 80, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawElCorteIngles(_ context: inout GraphicsContext) {
+        // Mismo que Hipercorte
+        drawHipercorte(&context)
+    }
+
+    private static func drawEroski(_ context: inout GraphicsContext) {
+        // Rojo #E30613 con E estilizada
+        fillBackground(&context, 0xE30613, 0xB80000)
+        // E estilizada
+        var ePath = Path()
+        ePath.move(to: CGPoint(x: 30, y: 50))
+        ePath.addLine(to: CGPoint(x: 30, y: 30))
+        ePath.addLine(to: CGPoint(x: 45, y: 35))
+        ePath.addLine(to: CGPoint(x: 45, y: 45))
+        ePath.addLine(to: CGPoint(x: 30, y: 50))
+        ePath.move(to: CGPoint(x: 50, y: 50))
+        ePath.addLine(to: CGPoint(x: 50, y: 30))
+        ePath.addLine(to: CGPoint(x: 65, y: 35))
+        ePath.addLine(to: CGPoint(x: 65, y: 45))
+        ePath.addLine(to: CGPoint(x: 50, y: 50))
+        ePath.move(to: CGPoint(x: 70, y: 50))
+        ePath.addLine(to: CGPoint(x: 70, y: 30))
+        ePath.addLine(to: CGPoint(x: 85, y: 35))
+        ePath.addLine(to: CGPoint(x: 85, y: 45))
+        ePath.addLine(to: CGPoint(x: 70, y: 50))
+        context.fill(ePath, with: .color(Color.white))
+        drawTextFitted("Eroski", in: &context, center: CGPoint(x: 50, y: 55), width: 80, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawConsum(_ context: inout GraphicsContext) {
+        // Naranja #F26522 + azul #00529B con C
+        fillBackground(&context, 0xF26522, 0x00529B)
+        // C estilizada
+        var cPath = Path()
+        cPath.move(to: CGPoint(x: 30, y: 50))
+        cPath.addLine(to: CGPoint(x: 30, y: 30))
+        cPath.addQuadCurve(to: CGPoint(x: 45, y: 35), control: CGPoint(x: 38, y: 30))
+        cPath.addLine(to: CGPoint(x: 45, y: 55))
+        cPath.addQuadCurve(to: CGPoint(x: 30, y: 50), control: CGPoint(x: 38, y: 55))
+        cPath.closeSubpath()
+        context.fill(cPath, with: .color(Color.white))
+        drawTextFitted("Consum", in: &context, center: CGPoint(x: 50, y: 55), width: 80, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawAhorramas(_ context: inout GraphicsContext) {
+        // Verde #007A33 + amarillo #FFD100 con A
+        fillBackground(&context, 0x007A33, 0x336600)
+        // A estilizada
+        var aPath = Path()
+        aPath.move(to: CGPoint(x: 30, y: 50))
+        aPath.addLine(to: CGPoint(x: 30, y: 30))
+        aPath.addLine(to: CGPoint(x: 45, y: 30))
+        aPath.addLine(to: CGPoint(x: 45, y: 42))
+        aPath.addLine(to: CGPoint(x: 30, y: 42))
+        aPath.addLine(to: CGPoint(x: 30, y: 50))
+        aPath.move(to: CGPoint(x: 50, y: 50))
+        aPath.addLine(to: CGPoint(x: 50, y: 30))
+        aPath.addLine(to: CGPoint(x: 65, y: 30))
+        aPath.addLine(to: CGPoint(x: 65, y: 42))
+        aPath.addLine(to: CGPoint(x: 50, y: 42))
+        aPath.addLine(to: CGPoint(x: 50, y: 50))
+        aPath.move(to: CGPoint(x: 70, y: 50))
+        aPath.addLine(to: CGPoint(x: 70, y: 30))
+        aPath.addLine(to: CGPoint(x: 85, y: 30))
+        aPath.addLine(to: CGPoint(x: 85, y: 42))
+        aPath.addLine(to: CGPoint(x: 70, y: 42))
+        aPath.addLine(to: CGPoint(x: 70, y: 50))
+        context.fill(aPath, with: .color(Color.white))
+        drawTextFitted("Ahorramas", in: &context, center: CGPoint(x: 50, y: 55), width: 80, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawBonpreu(_ context: inout GraphicsContext) {
+        // Naranja #EC6608 con B
+        fillBackground(&context, 0xEC6608, 0xB84000)
+        // B estilizada
+        var bPath = Path()
+        bPath.move(to: CGPoint(x: 30, y: 50))
+        bPath.addLine(to: CGPoint(x: 30, y: 30))
+        bPath.addLine(to: CGPoint(x: 45, y: 30))
+        bPath.addLine(to: CGPoint(x: 45, y: 20))
+        bPath.addLine(to: CGPoint(x: 30, y: 20))
+        bPath.addLine(to: CGPoint(x: 30, y: 30))
+        bPath.move(to: CGPoint(x: 50, y: 50))
+        bPath.addLine(to: CGPoint(x: 50, y: 30))
+        bPath.addLine(to: CGPoint(x: 65, y: 30))
+        bPath.addLine(to: CGPoint(x: 65, y: 20))
+        bPath.addLine(to: CGPoint(x: 50, y: 20))
+        bPath.addLine(to: CGPoint(x: 50, y: 30))
+        bPath.move(to: CGPoint(x: 70, y: 50))
+        bPath.addLine(to: CGPoint(x: 70, y: 30))
+        bPath.addLine(to: CGPoint(x: 85, y: 30))
+        bPath.addLine(to: CGPoint(x: 85, y: 20))
+        bPath.addLine(to: CGPoint(x: 70, y: 20))
+        bPath.addLine(to: CGPoint(x: 70, y: 30))
+        context.fill(bPath, with: .color(Color.white))
+        drawTextFitted("Bonpreu", in: &context, center: CGPoint(x: 50, y: 55), width: 80, font: heavyRounded, color: Color.white)
+    }
+
+    private static func drawBmSupermercados(_ context: inout GraphicsContext) {
+        // Verde #00843D con BM
+        fillBackground(&context, 0x00843D, 0x006E35)
+        drawTextFitted("BM", in: &context, center: CGPoint(x: 50, y: 50), width: 40, font: heavyRounded, color: Color.white)
+    }
+
     // MARK: - Marcas de restaurantes y cafeterías (España)
 
     private static func drawMcDonalds(_ context: inout GraphicsContext) {
@@ -722,8 +956,8 @@ private enum BrandLogoRenderer {
         fillBackground(&context, 0xE4002B, 0xFFFFFF)
 
         // Monograma "KFC" con franjas verticales
-        var stripeLeft = Path(CGRect(x: 10, y: 20, width: 8, height: 60))
-        var stripeRight = Path(CGRect(x: 82, y: 20, width: 8, height: 60))
+        let stripeLeft = Path(CGRect(x: 10, y: 20, width: 8, height: 60))
+        let stripeRight = Path(CGRect(x: 82, y: 20, width: 8, height: 60))
         let stripeCenter = Path(CGRect(x: 46, y: 20, width: 8, height: 60))
         context.fill(stripeLeft, with: .color(Color.white))
         context.fill(stripeRight, with: .color(Color.white))
