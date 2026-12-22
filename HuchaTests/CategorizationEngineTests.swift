@@ -246,4 +246,42 @@ struct CategorizationEngineTests {
         )
         #expect(result == .subscriptions)
     }
+
+    @Test("aliasMerchantName renombra el cargo y BrandLogoCatalog lo reconoce")
+    func aliasMerchantName() throws {
+        let context = try TestStore.makeContext()
+        // Crear una regla con alias de marca
+        let rule = CategoryRule(
+            keyword: "restauraciones xyz s.l.",
+            category: .dining,
+            priority: 1000,
+            aliasMerchantName: "McDonald's"
+        )
+        context.insert(rule)
+
+        // Transaction con cargo bancario genérico
+        let transaction = TestStore.addTransaction(
+            context: context,
+            amount: TestCalendar.decimal("-45.00"),
+            merchant: "RESTAURACIONES XYZ S.L.",
+            date: TestCalendar.date(2026, 6, 15)
+        )
+
+        // Aplicar la regla (esto establece merchantName = alias)
+        let result = CategorizationEngine.apply(to: transaction, rules: [rule])
+        #expect(result == true)
+
+        // Verifier category
+        #expect(transaction.category == .dining)
+
+        // Verificar que merchantName se asignó el alias
+        #expect(transaction.merchantName == "McDonald's")
+
+        // Verificar displayTitle muestra la marca
+        #expect(transaction.displayTitle == "McDonald's")
+
+        // Verificar BrandLogoCatalog reconocimiento
+        let brand = BrandLogoCatalog.brand(for: transaction)
+        #expect(brand == .mcdonalds)
+    }
 }

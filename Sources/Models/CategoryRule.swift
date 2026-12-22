@@ -9,6 +9,7 @@ final class CategoryRule {
     var categoryRaw: String
     var priority: Int
     var isUserCreated: Bool
+    var aliasMerchantName: String? = nil
     var minAmount: Decimal?
     var maxAmount: Decimal?
     var createdAt: Date
@@ -19,6 +20,7 @@ final class CategoryRule {
         category: TransactionCategory,
         priority: Int = 100,
         isUserCreated: Bool = false,
+        aliasMerchantName: String? = nil,
         minAmount: Decimal? = nil,
         maxAmount: Decimal? = nil,
         createdAt: Date = .now
@@ -28,6 +30,7 @@ final class CategoryRule {
         self.categoryRaw = category.rawValue
         self.priority = priority
         self.isUserCreated = isUserCreated
+        self.aliasMerchantName = aliasMerchantName
         self.minAmount = minAmount
         self.maxAmount = maxAmount
         self.createdAt = createdAt

@@ -89,14 +89,22 @@ enum CategorizationEngine {
     @discardableResult
     static func apply(to transaction: Transaction, rules: [CategoryRule]) -> Bool {
         guard !transaction.isManualCategory else { return false }
-        let resolved = categorize(
+        // Usamos match para obtener tanto la categoría como la regla identificadora
+        let match = match(
             merchant: transaction.displayTitle,
             concept: transaction.remittance,
             amount: transaction.amount,
             rules: rules
         )
-        guard transaction.categoryRaw != resolved.rawValue else { return false }
-        transaction.categoryRaw = resolved.rawValue
+        guard let match = match else { return false }
+        guard transaction.categoryRaw != match.category.rawValue else { return false }
+        transaction.categoryRaw = match.category.rawValue
+        // Si la regla ganadora tiene alias de marca, asignarlo al comercio visible
+        // manteniendo el texto original del banco en remittance/concept para futuras coincidencias.
+        if let matchingRule = rules.first(where: { $0.id == match.ruleID }),
+           matchingRule.aliasMerchantName != nil {
+            transaction.merchantName = matchingRule.aliasMerchantName
+        }
         return true
     }
 
@@ -129,6 +137,7 @@ enum CategorizationEngine {
                     existing.category = category
                     existing.isUserCreated = true
                     existing.priority = max(existing.priority, 1_000)
+                    existing.aliasMerchantName = key == merchantKey(for: transaction) ? nil : nil
                 } else {
                     let rule = CategoryRule(
                         keyword: key,
@@ -145,6 +154,49 @@ enum CategorizationEngine {
                     other.isManualCategory = true
                 }
             }
+        }
+        try context.save()
+    }
+
+    /// Asigna una marca/alias de comercio a una transacción y crea/actualiza una regla
+    /// persistente que se reaplicará a todos los movimientos futuros y pasados que coincidan
+    /// con ese TPV/comercio. Si la regla ya existe, la actualiza; si no, la crea.
+    @MainActor
+    static func assignMerchantAlias(
+        to transaction: Transaction,
+        alias: String,
+        category: TransactionCategory,
+        allTransactions: [Transaction],
+        rules: inout [CategoryRule],
+        context: ModelContext
+    ) throws {
+        let key = (transaction.merchantName ?? transaction.displayTitle).foldedForMatching
+        // Buscar regla existente por clave de comercio
+        if let existing = rules.first(where: { $0.normalizedKeyword == key }) {
+            existing.category = category
+            existing.aliasMerchantName = alias
+            existing.isUserCreated = true
+            existing.priority = max(existing.priority, 1_000)
+        } else {
+            let rule = CategoryRule(
+                keyword: key,
+                category: category,
+                priority: 1_000,
+                isUserCreated: true,
+                aliasMerchantName: alias
+            )
+            context.insert(rule)
+            rules.append(rule)
+        }
+        // Aplicar a la transacción actual
+        transaction.category = category
+        transaction.isManualCategory = true
+        transaction.merchantName = alias
+        // Recategorizar movimientos históricos con el mismo comercio
+        for other in allTransactions where merchantKey(for: other) == key && other.id != transaction.id {
+            other.category = category
+            other.isManualCategory = true
+            other.merchantName = alias
         }
         try context.save()
     }

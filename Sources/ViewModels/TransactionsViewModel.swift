@@ -182,6 +182,37 @@ final class TransactionsViewModel {
         }
     }
 
+    /// Recategoriza usando un alias de marca (nombre comercial visible) y crea/actualiza
+    /// una regla persistente que se reaplicará a todos los movimientos pasados y futuros
+    /// que coincidan con ese TPV/comercio.
+    func recategorizeMerchantAlias(
+        transaction: Transaction,
+        alias: String,
+        category: TransactionCategory,
+        allTransactions: [Transaction],
+        rules: inout [CategoryRule],
+        context: ModelContext
+    ) -> Bool {
+        lastErrorMessage = nil
+        lastInfoMessage = nil
+        do {
+            try CategorizationEngine.assignMerchantAlias(
+                to: transaction,
+                alias: alias,
+                category: category,
+                allTransactions: allTransactions,
+                rules: &rules,
+                context: context
+            )
+            let title = transaction.displayTitle
+            lastInfoMessage = "«\(title)» ahora mostrará «\(alias)» como marca comercial y se aplicará siempre."
+            return true
+        } catch {
+            lastErrorMessage = "No se pudo asignar el alias de marca: \(error.localizedDescription)"
+            return false
+        }
+    }
+
     func uncategorizedCount(in transactions: [Transaction]) -> Int {
         SmartCategorizer.uncategorizedCount(in: transactions)
     }

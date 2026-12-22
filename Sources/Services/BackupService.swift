@@ -10,6 +10,7 @@ struct BackupRule: Codable, Sendable, Equatable {
     var category: String
     var priority: Int
     var isUserCreated: Bool
+    var aliasMerchantName: String?
     var minAmount: Decimal?
     var maxAmount: Decimal?
 }
@@ -87,6 +88,7 @@ final class BackupService {
                 category: rule.category.rawValue,
                 priority: rule.priority,
                 isUserCreated: rule.isUserCreated,
+                aliasMerchantName: rule.aliasMerchantName,
                 minAmount: rule.minAmount,
                 maxAmount: rule.maxAmount
             )
@@ -164,6 +166,7 @@ final class BackupService {
                 existing.minAmount = rule.minAmount
                 existing.maxAmount = rule.maxAmount
                 existing.isUserCreated = existing.isUserCreated || rule.isUserCreated
+                existing.aliasMerchantName = rule.aliasMerchantName
                 summary.rulesUpdated += 1
             } else {
                 context.insert(
@@ -172,6 +175,7 @@ final class BackupService {
                         category: category,
                         priority: rule.priority,
                         isUserCreated: rule.isUserCreated,
+                        aliasMerchantName: rule.aliasMerchantName,
                         minAmount: rule.minAmount,
                         maxAmount: rule.maxAmount,
                         createdAt: now

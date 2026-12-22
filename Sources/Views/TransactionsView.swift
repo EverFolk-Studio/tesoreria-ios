@@ -199,7 +199,7 @@ struct TransactionsView: View {
                 .frame(width: 8, height: 8)
             Text(title)
                 .font(.caption.weight(.medium))
-                .foregroundStyle(.secondary)
+            .foregroundStyle(.secondary)
             Spacer(minLength: 4)
             Text(HuchaFormat.currency(amount, masked: isDiscreet))
                 .font(.caption.weight(.bold))
@@ -349,6 +349,11 @@ struct TransactionDetailView: View {
     @State private var applyToMerchant = false
     @State private var successMessage: String?
     @State private var errorMessage: String?
+
+    // MARK: - Marca / Comercio visible
+    @State private var showBrandSheet = false
+    @State private var selectedBrand: BrandLogoCatalog.Brand?
+    @State private var customAlias: String = ""
 
     init(
         transaction: Transaction,
@@ -505,6 +510,55 @@ struct TransactionDetailView: View {
             .disabled(!categoryChanged)
             .opacity(categoryChanged ? 1 : 0.55)
 
+            // MARK: - Marca / Comercio visible
+            Section("Marca / Comercio visible") {
+                HStack(spacing: 12) {
+                    if let brand = selectedBrand {
+                        HStack(spacing: 8) {
+                            Image(systemName: "circle.fill")
+                                .font(.system(size: 10))
+                                .foregroundColor(.primary)
+                            Text(brand.displayName)
+                                .font(.subheadline.weight(.medium))
+                        }
+                        .frame(width: 80, height: 30)
+                        .background(Color.secondary.opacity(0.15))
+                        .cornerRadius(6)
+                    } else {
+                        Text("Ninguna marca")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .frame(width: 80, height: 30, alignment: .leading)
+                    }
+                    Menu("Mostrar") {
+                        Button("Personalizado…)") {
+                            selectedBrand = nil
+                            customAlias = ""
+                        }
+                        Divider()
+                        ForEach(BrandLogoCatalog.Brand.allCases) { brand in
+                            Button(brand.displayName) {
+                                selectedBrand = brand
+                                customAlias = ""
+                            }
+                        }
+                        Divider()
+                        TextField("Alias personalizado", text: $customAlias)
+                            .textFieldStyle(.roundedBorder)
+                            .frame(minWidth: 100)
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.vertical, 4)
+
+                Toggle("Aplicar siempre a este TPV / comercio", isOn: $applyToMerchant)
+                    .font(.subheadline.weight(.medium))
+                Text("Guarda el alias y recategoriza automáticamente todos los movimientos pasados y futuros de este comercio.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.vertical, 4)
+
             if let errorMessage {
                 MessageBanner(text: errorMessage, style: .error)
             }
@@ -521,7 +575,7 @@ struct TransactionDetailView: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .disabled(!categoryChanged && transaction.isManualCategory)
+            .disabled(!categoryChanged && transaction.isManualCategory && selectedBrand == nil && customAlias.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
 
             if transaction.isManualCategory {
                 Label("Este movimiento tiene categoría manual: las reglas automáticas no lo sobrescriben.", systemImage: "hand.tap.fill")
@@ -532,23 +586,47 @@ struct TransactionDetailView: View {
         .huchaCard()
     }
 
-    private func saveCategory() {
+    func saveCategory() {
         errorMessage = nil
         successMessage = nil
-        let shouldApplyToMerchant = applyToMerchant && categoryChanged
-        let success = viewModel.recategorize(
-            transaction: transaction,
-            category: selectedCategory,
-            applyToMerchant: shouldApplyToMerchant,
-            allTransactions: allTransactions,
-            rules: rules,
-            context: modelContext
-        )
-        if success {
-            successMessage = viewModel.lastInfoMessage ?? "Categoría guardada."
-            applyToMerchant = false
+        
+        let trimmedCustom = customAlias.trimmingCharacters(in: .whitespacesAndNewlines)
+        let resolvedAlias = trimmedCustom.isEmpty ? selectedBrand?.displayName : trimmedCustom
+
+        if let alias = resolvedAlias, !alias.isEmpty {
+            var mutableRules = rules
+            let success = viewModel.recategorizeMerchantAlias(
+                transaction: transaction,
+                alias: alias,
+                category: selectedCategory,
+                allTransactions: allTransactions,
+                rules: &mutableRules,
+                context: modelContext
+            )
+            if success {
+                successMessage = viewModel.lastInfoMessage ?? "Marca \(alias) guardada."
+                selectedBrand = nil
+                customAlias = ""
+                applyToMerchant = false
+            } else {
+                errorMessage = viewModel.lastErrorMessage ?? "No se pudo guardar la marca."
+            }
         } else {
-            errorMessage = viewModel.lastErrorMessage ?? "No se pudo guardar la categoría."
+            let shouldApplyToMerchant = applyToMerchant && categoryChanged
+            let success = viewModel.recategorize(
+                transaction: transaction,
+                category: selectedCategory,
+                applyToMerchant: shouldApplyToMerchant,
+                allTransactions: allTransactions,
+                rules: rules,
+                context: modelContext
+            )
+            if success {
+                successMessage = viewModel.lastInfoMessage ?? "Categoría guardada."
+                applyToMerchant = false
+            } else {
+                errorMessage = viewModel.lastErrorMessage ?? "No se pudo guardar la categoría."
+            }
         }
     }
 }
