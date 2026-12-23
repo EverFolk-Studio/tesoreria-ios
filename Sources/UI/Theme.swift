@@ -91,6 +91,7 @@ enum CategoryPalette {
         case .taxes: return .indigo.opacity(0.8)
         case .cash: return .green.opacity(0.7)
         case .debt: return .huchaExpense
+        case .ai: return Color(hex: 0x0EA5E9)
         case .other: return .secondary
         }
     }

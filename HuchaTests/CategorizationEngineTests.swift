@@ -247,6 +247,52 @@ struct CategorizationEngineTests {
         #expect(result == .subscriptions)
     }
 
+    @Test("Categorización automática a .ai para comandos de IA")
+    func automaticAICategorization() throws {
+        let context = try TestStore.makeContext()
+        try CategorizationEngine.ensureDefaultRules(in: context)
+        let rules = try context.fetch(FetchDescriptor<CategoryRule>())
+
+        let _ = TestStore.addTransaction(
+            context: context,
+            amount: TestCalendar.decimal("-29.99"),
+            merchant: "OpenAI",
+            date: TestCalendar.date(2026, 6, 15)
+        )
+        #expect(CategorizationEngine.categorize(
+            merchant: "OpenAI",
+            concept: "Suscripción ChatGPT Plus",
+            amount: TestCalendar.decimal("-29.99"),
+            rules: rules
+        ) == .ai)
+
+        let _ = TestStore.addTransaction(
+            context: context,
+            amount: TestCalendar.decimal("-20"),
+            merchant: "ChatGPT",
+            date: TestCalendar.date(2026, 6, 15)
+        )
+        #expect(CategorizationEngine.categorize(
+            merchant: "ChatGPT",
+            concept: "ChatGPT API",
+            amount: TestCalendar.decimal("-20"),
+            rules: rules
+        ) == .ai)
+
+        let _ = TestStore.addTransaction(
+            context: context,
+            amount: TestCalendar.decimal("-18"),
+            merchant: "Anthropic",
+            date: TestCalendar.date(2026, 6, 15)
+        )
+        #expect(CategorizationEngine.categorize(
+            merchant: "Anthropic",
+            concept: "Claude Pro",
+            amount: TestCalendar.decimal("-18"),
+            rules: rules
+        ) == .ai)
+    }
+
     @Test("aliasMerchantName renombra el cargo y BrandLogoCatalog lo reconoce")
     func aliasMerchantName() throws {
         let context = try TestStore.makeContext()

@@ -31,6 +31,7 @@ enum BrandLogoCatalog: Sendable {
         case github
         case chatGPT
         case claude
+        case gemini
         case googleOne
         case dropbox
         case notion
@@ -104,9 +105,11 @@ enum BrandLogoCatalog: Sendable {
             case .netflix, .hboMax, .disneyPlus, .primeVideo, .spotify, .appleOne,
                  .youtubePremium, .dazn, .filmin, .playstationPlus, .xboxGamePass,
                  .nintendo, .audible, .ovh, .cloudflare, .hetzner, .digitalOcean,
-                 .github, .chatGPT, .claude, .googleOne, .dropbox, .notion,
-                 .adobe, .onePassword:
-                return .subscriptions
+                 .github, .googleOne, .dropbox, .notion,
+                  .adobe, .onePassword:
+                 return .subscriptions
+            case .chatGPT, .claude, .gemini:
+                return .ai
             case .movistar, .digi, .vodafone, .orange, .pepephone, .o2, .lowi,
                  .iberdrola, .endesa, .naturgy, .repsol:
                 return .utilities
@@ -188,6 +191,7 @@ enum BrandLogoCatalog: Sendable {
         Entry(brand: .github, keywords: ["github"]),
         Entry(brand: .chatGPT, keywords: ["chatgpt", "chat gpt", "openai", "open ai"]),
         Entry(brand: .claude, keywords: ["claude", "anthropic", "claude ai"]),
+        Entry(brand: .gemini, keywords: ["gemini", "google gemini", "google ai", "ai premium"]),
         Entry(brand: .googleOne, keywords: ["google one", "google storage", "google one storage"]),
         Entry(brand: .dropbox, keywords: ["dropbox"]),
         Entry(brand: .notion, keywords: ["notion", "notion labs"]),
@@ -308,6 +312,7 @@ extension BrandLogoCatalog.Brand {
         case .github: return "GitHub"
         case .chatGPT: return "ChatGPT"
         case .claude: return "Claude"
+        case .gemini: return "Gemini"
         case .googleOne: return "Google One"
         case .dropbox: return "Dropbox"
         case .notion: return "Notion"
@@ -382,6 +387,7 @@ extension BrandLogoCatalog.Brand {
         case .github: return 0x24292F
         case .chatGPT: return 0x10A37F
         case .claude: return 0xD97757
+        case .gemini: return 0x1A73E8
         case .googleOne: return 0x1A73E8
         case .dropbox: return 0x0061FF
         case .notion: return 0x111111

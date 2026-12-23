@@ -62,6 +62,18 @@ struct BrandLogoCatalogTests {
         }
     }
 
+    @Test("Reconoce variantes de Gemini")
+    func recognizesGemini() {
+        let cases: [(String, BrandLogoCatalog.Brand)] = [
+            ("GEMINI", .gemini),
+            ("GOOGLE GEMINI", .gemini),
+            ("Google Gemini", .gemini),
+        ]
+        for (input, expected) in cases {
+            #expect(BrandLogoCatalog.brand(for: input) == expected, "Falló el reconocimiento de «\(input)»")
+        }
+    }
+
     @Test("Reconoce variantes reales de telecomunicaciones y suministros en España")
     func recognizesTelecomAndUtilities() {
         let cases: [(String, BrandLogoCatalog.Brand)] = [
@@ -138,6 +150,17 @@ struct BrandLogoCatalogTests {
         }
         #expect(subBrands.contains(.netflix))
         #expect(subBrands.contains(.spotify))
+    }
+
+    @Test("brands(for: .ai) incluye ChatGPT, Claude y Gemini")
+    func brandsForAI() {
+        let aiBrands = BrandLogoCatalog.brands(for: .ai)
+        for brand in aiBrands {
+            #expect(brand.categoryGroup == .ai, "\(brand) should have category .ai")
+        }
+        #expect(aiBrands.contains(.chatGPT))
+        #expect(aiBrands.contains(.claude))
+        #expect(aiBrands.contains(.gemini))
     }
 
     @Test("brands(for: .utilities) solo contiene telecos y energía")
@@ -275,7 +298,7 @@ struct BrandLogoCatalogTests {
 
     @Test("Cada marca se reconoce por su propio nombre comercial")
     func selfRecognition() {
-        #expect(BrandLogoCatalog.Brand.allCases.count == 68)
+        #expect(BrandLogoCatalog.Brand.allCases.count == 69)
         for brand in BrandLogoCatalog.Brand.allCases {
             #expect(!brand.displayName.isEmpty)
             #expect(BrandLogoCatalog.brand(for: brand.displayName) == brand, "El nombre «\(brand.displayName)» debería resolver a \(brand)")

@@ -123,6 +123,7 @@ private enum BrandLogoRenderer {
         case .github: drawGitHub(&context)
         case .chatGPT: drawChatGPT(&context)
         case .claude: drawClaude(&context)
+        case .gemini: drawGemini(&context)
         case .googleOne: drawGoogleOne(&context)
         case .dropbox: drawDropbox(&context)
         case .notion: drawNotion(&context)
@@ -500,6 +501,13 @@ private enum BrandLogoRenderer {
             context.stroke(ray, with: .color(cream), style: StrokeStyle(lineWidth: 5.5, lineCap: .round))
         }
         context.fill(Path(ellipseIn: CGRect(x: 45, y: 45, width: 10, height: 10)), with: .color(cream))
+    }
+
+    private static func drawGemini(_ context: inout GraphicsContext) {
+        fillBackground(&context, 0x1A73E8, 0x1565C0)
+        let white = Color.white
+        // Simple "G" monograma para Gemini
+        drawGlyph("G", in: &context, center: CGPoint(x: 50, y: 50), fontSize: 68, font: heavyRounded, color: white, maxWidth: 44)
     }
 
     private static func drawGoogleOne(_ context: inout GraphicsContext) {

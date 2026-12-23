@@ -22,6 +22,7 @@ enum TransactionCategory: String, CaseIterable, Codable, Sendable, Identifiable,
     case taxes
     case cash
     case debt
+    case ai = "ai"
     case other
 
     var id: String { rawValue }
@@ -47,6 +48,7 @@ enum TransactionCategory: String, CaseIterable, Codable, Sendable, Identifiable,
         case .taxes: return "Impuestos"
         case .cash: return "Efectivo"
         case .debt: return "Deudas"
+        case .ai: return "Inteligencia Artificial"
         case .other: return "Otros"
         }
     }
@@ -73,7 +75,18 @@ enum TransactionCategory: String, CaseIterable, Codable, Sendable, Identifiable,
         case .taxes: return "doc.text.fill"
         case .cash: return "banknote"
         case .debt: return "creditcard.fill"
+        case .ai: return "sparkles"
         case .other: return "ellipsis.circle.fill"
+        }
+    }
+
+    /// Categorías de gasto (no ingresos ni transferencias).
+    var isExpenseCategory: Bool {
+        switch self {
+        case .dining, .health, .shopping, .leisure, .education, .travel, .insurance, .savings, .income, .fees, .taxes, .cash, .debt, .ai:
+            return true
+        default:
+            return false
         }
     }
 
